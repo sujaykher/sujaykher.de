@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR-002: Detect changes by hash and send only changed products – Sujay Kher</title>
+<meta name="description" content="ADR-002: Detect changes by hash and send only changed products">
+<link rel="canonical" href="https://sujaykher.de/decisions/002-send-only-changed-products.html">
+<meta property="og:title" content="ADR-002: Detect changes by hash and send only changed products – Sujay Kher">
+<meta property="og:description" content="ADR-002: Detect changes by hash and send only changed products">
+<meta property="og:url" content="https://sujaykher.de/decisions/002-send-only-changed-products.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+
+main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em}</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/">Architecture</a><a href="/decisions/" aria-current="page">Decision records</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/decisions/">Decision records</a></p>
+<h1>ADR-002: Detect changes by hash and send only changed products</h1>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Setting:</strong> Integrator, same pipeline as ADR-001.</li>
+</ul>
+<blockquote>
+<p>Written after the fact for this portfolio and anonymised. Numbers are rounded down.</p>
+</blockquote>
+<h2>Context</h2>
+<p>Sending full catalogues on every run made update runs slow (about 24 hours, night only) and drove cloud cost with every new connection.</p>
+<h2>Options considered</h2>
+<ol>
+<li><strong>Send full catalogues.</strong> Simple and always consistent, but slow and expensive.</li>
+<li><strong>Track changes in the source system.</strong> Precise, but needs deep changes in the monolith.</li>
+<li><strong>Hash each product&#39;s prepared data</strong> and compare it with the last sent hash. Only changed products go out.</li>
+</ol>
+<h2>Decision</h2>
+<p>Option 3. A batch compares product hashes (kept in a cache) and only changed products are processed and sent to the marketplaces.</p>
+<h2>Consequences</h2>
+<ul>
+<li>Good: update runs went from about 24 hours to about 3 hours.</li>
+<li>Good: much less compute and traffic. Together with cost retrospectives (ADR-003), cost per connection fell from about $45 to about $3.</li>
+<li>Bad: the hash must cover exactly the fields a channel cares about, or changes are missed or re-sent needlessly.</li>
+</ul>
+<h2>Revisit when</h2>
+<p>A channel needs real-time updates instead of batches.</p>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="001-event-driven-product-distribution.html"><span>Previous</span>ADR-001</a><a class="next" href="003-serverless-only-for-spiky-work.html"><span>Next</span>ADR-003</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

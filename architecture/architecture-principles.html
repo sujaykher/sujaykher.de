@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Principles – Sujay Kher</title>
+<meta name="description" content="Seven agile architecture principles and how I apply them with teams, with examples from my own work.">
+<link rel="canonical" href="https://sujaykher.de/architecture/architecture-principles.html">
+<meta property="og:title" content="Architecture Principles – Sujay Kher">
+<meta property="og:description" content="Seven agile architecture principles and how I apply them with teams, with examples from my own work.">
+<meta property="og:url" content="https://sujaykher.de/architecture/architecture-principles.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/" aria-current="page">Architecture</a><a href="/decisions/">Decision records</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Principles</p>
+<h1>My architecture principles</h1>
+  <p class="lede">Seven principles I use to guide architecture with teams. The wording comes from the agile architecture principles in SAFe; what they mean in practice, and how I apply them, is my own.</p>
+
+  <p class="note">Source: the seven Lean-Agile architecture principles in Dean Leffingwell's <em>SAFe Reference Guide</em> (Scaled Agile Framework). I added "they own it" to the fifth. Examples are from my own work and are linked where a case study exists.</p>
+
+  <h2>1. Design emerges; architecture is a collaboration</h2>
+  <p>Good architecture is not handed down from one person. It comes from teams, architects, product and the business shaping a solution together, and it keeps evolving.</p>
+  <ul>
+    <li>Decisions are written down as architecture, technical and team decision records, so everyone can see what was decided and why (<a href="/decisions/index.html">examples</a>).</li>
+    <li>Regular "engineering together" forums where teams pitch architecture ideas and architects bring theirs (<a href="/writing/engineering-culture.html">engineering culture</a>).</li>
+  </ul>
+
+  <h2>2. The bigger the system, the longer the runway</h2>
+  <p>A large system needs some foundations in place before teams can move fast on features. The runway is what lets every team go faster later.</p>
+  <ul>
+    <li>A golden path, built with the platform team on Kubernetes: a new service could reach production within a day, and teams could focus on business logic.</li>
+    <li>Security and audit as part of the foundation, not added later: penetration tests every six months, and a delivery process designed for an ISO/IEC 27001 audit.</li>
+  </ul>
+
+  <h2>3. Build the simplest architecture that can possibly work</h2>
+  <p>Deliver what is needed for reliable operation and room to grow, and nothing more. Simple systems are faster to build and easier to run.</p>
+  <ul>
+    <li>A fulfilment integration built as one well-structured service instead of microservices (<a href="/architecture/modular-monolith.html">modular monolith on purpose</a>).</li>
+    <li>Serverless only for spiky work (<a href="/decisions/003-serverless-only-for-spiky-work.html">ADR-003</a>), and a managed queue rather than an event log we would have had to run (<a href="/decisions/006-managed-queue-over-event-log.html">ADR-006</a>).</li>
+  </ul>
+
+  <h2>4. When in doubt, code or model it out</h2>
+  <p>When a question can't be settled in a meeting, a small prototype or model settles it faster than more discussion, and with less risk than committing early.</p>
+  <ul>
+    <li>Technical spikes and prototypes for risky or unclear areas before large-scale work starts.</li>
+    <li>I build prototypes myself where it helps: I learned Python to prototype alongside teams that used it.</li>
+  </ul>
+
+  <h2>5. They build it, they test it, they own it</h2>
+  <p>The team that builds a service also tests it, runs it and fixes it. Ownership is what makes systems reliable.</p>
+  <ul>
+    <li>"You build it, you run it, you own it", including reliability. The whole team opted into 24/7 on-call (voluntary and paid).</li>
+    <li>Post-mortems and learning reviews, also for minor incidents. The new platform had one major incident in my time there.</li>
+  </ul>
+
+  <h2>6. There is no monopoly on innovation</h2>
+  <p>Good ideas come from anywhere: engineers, product, operations. Architecture should give them a way in.</p>
+  <ul>
+    <li>The engineering forums are open to every team, not only architects.</li>
+    <li>Team health checks show where teams feel blocked, which is often where the next improvement is.</li>
+  </ul>
+
+  <h2>7. Implement architectural flow</h2>
+  <p>Architecture work is planned, prioritised and measured like feature work, so it doesn't get lost behind features or happen in secret.</p>
+  <ul>
+    <li>Architecture changes are tied to business outcomes the board understands, for example cost per connection from about $45 to about $3, and deployments from months to under a week (<a href="/architecture/product-distribution.html">product distribution</a>, <a href="/writing/board-and-budget.html">board and budget</a>).</li>
+    <li>Change happens step by step, never as a big bang (<a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>).</li>
+  </ul>
+
+  <h2>What I've learned</h2>
+  <ul>
+    <li>Principles only matter when they change a decision. If a principle never changes what a team does, it is decoration.</li>
+    <li>Writing them down and sharing them early saves arguments later: teams can point to the principle instead of to a person.</li>
+  </ul>
+
+<nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/architecture/product-distribution.html"><span>Next</span>Taking product distribution out of a monolith</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
