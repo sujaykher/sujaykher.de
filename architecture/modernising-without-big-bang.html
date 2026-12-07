@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modernising Without Big Bang – Sujay Kher</title>
+<meta name="description" content="How a large enterprise modernisation programme moved from a legacy monolith to cloud-native services area by area, and brought its people along.">
+<link rel="canonical" href="https://sujaykher.de/architecture/modernising-without-big-bang.html">
+<meta property="og:title" content="Modernising Without Big Bang – Sujay Kher">
+<meta property="og:description" content="How a large enterprise modernisation programme moved from a legacy monolith to cloud-native services area by area, and brought its people along.">
+<meta property="og:url" content="https://sujaykher.de/architecture/modernising-without-big-bang.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/" aria-current="page">Architecture</a><a href="/decisions/">Decisions</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Approach</p>
+<h1>Modernising without a big bang</h1>
+  <p class="lede">How I approach moving from a legacy monolith to cloud-native services one business area at a time, and why the people side matters as much as the architecture.</p>
+
+  <p class="note">My approach, built on more than one modernisation I have led or advised. It describes no single company or client.</p>
+
+  <h2>The situation I plan for</h2>
+  <p>A company runs its core business on a legacy monolith that covers many business areas. Many teams work on it, most with deep knowledge of the legacy system and little experience with cloud, microservices or event-driven systems. The business cannot stop while the platform changes. Often I am not the line manager of all these teams, so everything has to work through influence, clear principles and trust.</p>
+
+  <h2>The temptation: rewrite everything</h2>
+  <p>A full rewrite looks clean on a slide. In practice it blocks the business for years, piles up risk, and tells the people who know the legacy system best that their knowledge no longer matters. I do the opposite.</p>
+
+  <h2>How I decide</h2>
+  <ul>
+    <li><strong>Principles first, with the teams.</strong> I write a short set of architecture principles together with the teams, for example "build the simplest architecture that can possibly work", "the bigger the system, the longer the runway", "when in doubt, code or model it out" and "there's no monopoly on innovation". Later decisions are checked against them instead of argued from scratch.</li>
+    <li><strong>Migrate by value, not by age.</strong> Each business area is judged on what migrating it would bring the business. Some areas should deliberately stay as they are.</li>
+    <li><strong>Make architecture work visible.</strong> Architecture work gets its own backlog, prioritised and tracked like features, so leadership can see and weigh it.</li>
+    <li><strong>Test when opinions clash.</strong> When a team disagrees on something expensive to undo, such as how to model data in a new database, I run a small proof of concept instead of a debate, and let the data decide.</li>
+  </ul>
+
+  <h2>The shape of the migration</h2>
+  <figure>
+    <svg viewBox="0 0 720 330" role="img" aria-label="Legacy monolith and new cloud-native platform running in parallel; business areas move across one at a time when there is value; people programmes underneath">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="b" x="20" y="20" width="270" height="200" rx="10"/>
+      <text x="155" y="44" text-anchor="middle">Legacy monolith</text>
+      <text class="m" x="155" y="62" text-anchor="middle">keeps running the business</text>
+      <rect class="b" x="40" y="78" width="110" height="36" rx="6"/><text x="95" y="101" text-anchor="middle">Area A</text>
+      <rect class="b" x="160" y="78" width="110" height="36" rx="6"/><text x="215" y="101" text-anchor="middle">Area B</text>
+      <rect class="b" x="40" y="124" width="110" height="36" rx="6"/><text x="95" y="147" text-anchor="middle">Area C</text>
+      <rect class="b" x="160" y="124" width="110" height="36" rx="6"/><text x="215" y="147" text-anchor="middle">Area D</text>
+      <rect class="b" x="40" y="170" width="230" height="36" rx="6"/><text x="155" y="193" text-anchor="middle">Areas that stay on purpose</text>
+      <rect class="s" x="430" y="20" width="270" height="200" rx="10"/>
+      <text x="565" y="44" text-anchor="middle">New cloud-native platform</text>
+      <text class="m" x="565" y="62" text-anchor="middle">event-driven · Spring Boot · Kafka</text>
+      <rect class="b" x="450" y="78" width="230" height="36" rx="6"/><text x="565" y="101" text-anchor="middle">Migrated area</text>
+      <rect class="b" x="450" y="124" width="230" height="36" rx="6"/><text x="565" y="147" text-anchor="middle">Migrated area</text>
+      <rect class="b" x="450" y="170" width="230" height="36" rx="6" style="stroke-dasharray:5 4"/><text x="565" y="193" text-anchor="middle">Next, when there is value</text>
+      <path class="a" d="M270 96 H446"/>
+      <path class="a" d="M270 142 H446"/>
+      <text class="m" x="360" y="86" text-anchor="middle">one area</text>
+      <text class="m" x="360" y="132" text-anchor="middle">at a time</text>
+      <rect class="b" x="20" y="244" width="680" height="70" rx="10"/>
+      <text x="360" y="268" text-anchor="middle">People move with the platform</text>
+      <text class="m" x="360" y="288" text-anchor="middle">pairing · workshops · incident shadowing · skills and career framework</text>
+      <text class="m" x="360" y="304" text-anchor="middle">legacy team leads as co-owners of the new platform</text>
+    </svg>
+    <figcaption>Simplified. Legacy and new platforms run in parallel. A business area moves only when migrating it brings value; some stay where they are.</figcaption>
+  </figure>
+
+  <h2>Bringing the people along</h2>
+  <ul>
+    <li><strong>Enablement, not replacement.</strong> Pairing, workshops and incident shadowing help engineers, from juniors to architects, move into microservices, cloud and event-driven development.</li>
+    <li><strong>A visible bar.</strong> A skills rubric and career framework with evidence per level, a technical and a leadership track, and calibration across teams, so people know what "good" looks like on the new platform.</li>
+    <li><strong>Legacy leads as co-owners.</strong> Team leads from the legacy side meet in a regular leadership circle, take clear roles in the new platform, and have an agreed say in decisions about their teams.</li>
+  </ul>
+
+  <h2>Trade-offs I accept</h2>
+  <table>
+    <tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr>
+    <tr><td>Legacy and new in parallel</td><td>No big-bang risk; the business keeps running</td><td>Two worlds to run and pay for, for longer</td></tr>
+    <tr><td>Migrate only where there is value</td><td>Effort goes where it pays back</td><td>Some legacy stays, and needs a clear long-term owner</td></tr>
+    <tr><td>Bring legacy engineers along</td><td>Knowledge stays; ownership of the new platform</td><td>Slower start while people learn</td></tr>
+    <tr><td>Leading without line authority</td><td>Decisions the teams actually own</td><td>More time spent on alignment and trust</td></tr>
+  </table>
+
+  <h2>What good looks like</h2>
+  <ul>
+    <li>New services go into production while the legacy system keeps running, with delivery and test automation measured (for example with DORA metrics) and improving.</li>
+    <li>Legacy engineers own the new platform instead of being replaced. Escalations go down and decisions get faster.</li>
+    <li>Leadership can see both the progress and the cost of running two platforms.</li>
+  </ul>
+
+  <h2>The lesson I'd stress most</h2>
+  <p>Make the cost of running two platforms in parallel visible to leadership from the first month, with a simple running number. Parallel running is the right call, but its cost is easy to underestimate when nobody tracks it.</p>
+
+  <h2>Questions I usually get</h2>
+  <ul>
+    <li><strong>How do you lead teams you don't manage?</strong> Shared principles, clear roles, and decisions made in the open. People follow a good argument they helped shape.</li>
+    <li><strong>How do you decide which area to migrate first?</strong> By business value, not by how old or ugly the code is. Some areas never need to move.</li>
+    <li><strong>What happens to the legacy experts?</strong> They become co-owners of the new platform. Their domain knowledge is the most valuable thing in the room.</li>
+  </ul>
+
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/architecture/modular-monolith.html"><span>Previous</span>Choosing a modular monolith on purpose</a><span></span></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/lab/">Lab</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

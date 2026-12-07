@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance and Growth – Sujay Kher</title>
+<meta name="description" content="A clear, fair performance model, taking over underperforming areas, and growing juniors into senior roles.">
+<link rel="canonical" href="https://sujaykher.de/writing/performance-and-growth.html">
+<meta property="og:title" content="Performance and Growth – Sujay Kher">
+<meta property="og:description" content="A clear, fair performance model, taking over underperforming areas, and growing juniors into senior roles.">
+<meta property="og:url" content="https://sujaykher.de/writing/performance-and-growth.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/decisions/">Decisions</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> Building teams</p>
+<h1>Performance and growing people</h1>
+  <p class="lede">A clear, fair picture of what "good" looks like, help for people who are struggling, and room for juniors to grow into senior roles.</p>
+
+  <div class="numbers">
+    <div><strong>Company-wide</strong><span>adoption of the performance model I defined</span></div>
+    <div><strong>0</strong><span>senior engineers, architects or principals who left</span></div>
+    <div><strong>Juniors → leads</strong><span>several grew into principal, architect and EM roles</span></div>
+    <div><strong>Most</strong><span>underperforming areas I took over improved</span></div>
+  </div>
+  <p class="note">Anonymised: a B2B commerce platform (2017 to 2024) and a retail technology company before it (2011 to 2016).</p>
+
+  <h2>A clear bar for leaders</h2>
+  <p>When I became Head of Engineering, engineering managers had no shared picture of what "good" looked like. I defined a transparent performance model with clear goals and guidelines for engineering managers and heads of engineering. It was adopted across the company, not only in engineering.</p>
+  <p>The point of a model like this is not the document. It is that two managers judge the same work the same way, and that people know what is expected of them before a review, not during it.</p>
+
+  <h2>How the model works</h2>
+  <figure>
+    <svg viewBox="0 0 720 130" role="img" aria-label="Within each level, three stages: learning, fulfilling, performing. Regular 1:1s and an employee talk every six months">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="b" x="10" y="20" width="200" height="70" rx="8"/><text x="110" y="50" text-anchor="middle">Learning</text><text class="m" x="110" y="70" text-anchor="middle">growing into the level</text>
+      <path class="a" d="M210 55 H246"/>
+      <rect class="b" x="250" y="20" width="200" height="70" rx="8"/><text x="350" y="50" text-anchor="middle">Fulfilling</text><text class="m" x="350" y="70" text-anchor="middle">meets the standard</text>
+      <path class="a" d="M450 55 H486"/>
+      <rect class="s" x="490" y="20" width="220" height="70" rx="8"/><text x="600" y="50" text-anchor="middle">Performing</text><text class="m" x="600" y="70" text-anchor="middle">ready for promotion</text>
+      <text class="m" x="360" y="118" text-anchor="middle">Same three stages at every level, from entry to senior to engineering manager</text>
+    </svg>
+    <figcaption>Each level has three stages, so progress is visible along the way. "Performing" means ready for promotion.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Two rhythms.</strong> Regular 1:1s, and an employee talk every six months. Real change rarely shows in a few weeks, so the bigger conversation happens twice a year.</li>
+    <li><strong>Both sides speak.</strong> In every employee talk we go through positives and negatives from both sides: theirs and mine. Feedback is always two-way.</li>
+    <li><strong>Skills against defined standards.</strong> We assess skills against standards written down for each level. People can bring their own evidence of where they have improved.</li>
+    <li><strong>Their direction first.</strong> We talk about where they want to go, for example towards architecture or towards leadership, and what they need to grow for it.</li>
+    <li><strong>Two, at most three goals.</strong> More than that splits focus. Goals come from them; if a goal is not strong enough, I suggest one. The more senior the person, the more I expect them to bring the vision themselves. Often one goal is a team goal that can only be reached together.</li>
+    <li><strong>Goals can change.</strong> We review goals in the regular 1:1s. When working on a goal shows its limits or trade-offs, we rewrite it or drop it. Sometimes I can see a goal is not quite right and still let them go for it: learning from that is often the best learning.</li>
+    <li><strong>Always reachable.</strong> Outside the fixed meetings, people can always talk to me, after office hours too when the calendar is full.</li>
+  </ul>
+
+  <p>How I set up the standards behind it: <a href="/writing/skill-rubric.html">Setting up a skill rubric and career framework</a>.</p>
+
+  <h2>Fair to the quiet people</h2>
+  <p>Some people are good at showing their work; others are quiet and just do it. If two people have the same skills and the same results, they get treated the same, in reviews and in pay. I look at results and impact, not at who talks about them most.</p>
+  <p>The same rule applies to pay from day one: nobody starts lower than their peers because they negotiated less (more in <a href="/writing/how-i-hire.html">How I hire</a>).</p>
+
+  <h2>Taking over underperforming areas</h2>
+  <p>As Head of Engineering I took over areas from other leads that were not performing. Most of them improved. My order of work:</p>
+  <ul>
+    <li><strong>Fix the setup first.</strong> Unclear goals, a weak product direction or missing skills often look like low performance. (One example on <a href="/writing/leadership-challenges.html">Leadership challenges</a>.)</li>
+    <li><strong>Then be clear about expectations</strong>, and give support and time to meet them.</li>
+    <li><strong>Then decide.</strong> Where it still didn't work, I ended probation or employment. Leaving a poor fit in place is unfair to the rest of the team.</li>
+  </ul>
+
+  <h2>Growing people</h2>
+  <ul>
+    <li>Several juniors grew into principal engineer, architect and engineering manager roles under me.</li>
+    <li>Mentoring and deliberate knowledge sharing removed key-person dependencies, so no team relied on one person.</li>
+    <li>I watched team dynamics closely and dealt with friction early.</li>
+    <li>The result: very low attrition. No senior engineer, architect or principal engineer left. The people who did leave were mainly poor fits I moved out.</li>
+  </ul>
+
+  <h2>What I've learned</h2>
+  <ul>
+    <li>Most performance problems are clarity problems first.</li>
+    <li>Fairness is visible. Teams notice quickly when self-promotion is rewarded over results.</li>
+    <li>Growing your own seniors is slower than hiring them, and keeps them much longer.</li>
+  </ul>
+<section class="more"><h2>More in Building teams</h2><ul><li><a href="/writing/growing-an-engineering-org.html">Growing an engineering organisation from 7 to 45</a></li><li><a href="/writing/how-i-hire.html">How I hire</a></li><li><a href="/writing/skill-rubric.html">Setting up a skill rubric and career framework</a></li><li><a href="/writing/leading-across-countries.html">Leading teams across countries</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/writing/how-i-hire.html"><span>Previous</span>How I hire</a><a class="next" href="/writing/skill-rubric.html"><span>Next</span>Setting up a skill rubric and career framework</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/lab/">Lab</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

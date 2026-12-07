@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Engineering Culture – Sujay Kher</title>
+<meta name="description" content="The practices I use to build an engineering culture where teams own what they build and run.">
+<link rel="canonical" href="https://sujaykher.de/writing/engineering-culture.html">
+<meta property="og:title" content="Building Engineering Culture – Sujay Kher">
+<meta property="og:description" content="The practices I use to build an engineering culture where teams own what they build and run.">
+<meta property="og:url" content="https://sujaykher.de/writing/engineering-culture.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/decisions/">Decisions</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> Leading through change</p>
+<h1>How I build engineering culture</h1>
+  <p class="lede">A strong engineering culture makes everything else better by miles. These are the practices I have used, and refined, in every organisation I have led for more than ten years.</p>
+
+  <div class="numbers">
+    <div><strong>24/7</strong><span>on-call the whole team opted into, voluntarily</span></div>
+    <div><strong>1</strong><span>major incident on the new platform in my time</span></div>
+    <div><strong>&gt; 90%</strong><span>team and stakeholder satisfaction in an earlier role</span></div>
+    <div><strong>&lt; 1 day</strong><span>for a new service to reach production</span></div>
+  </div>
+  <p class="note">Drawn from three organisations, anonymised.</p>
+
+  <h2>1. Decisions are written down</h2>
+  <p>Teams write short decision records: architecture decisions, technical decisions inside a team, and team agreements about how they work. Anyone can write one. When people disagree, I ask for the options and trade-offs in writing; when we still don't know, we test. It makes decisions transparent, and it means new people can read why things are the way they are. (<a href="/decisions/index.html">Sample decision records</a>)</p>
+
+  <h2>2. Architecture is a conversation, not a decree</h2>
+  <p>I run open "engineering together" forums where teams pitch architecture ideas and architects bring theirs. The best argument wins, not the most senior person. Good ideas come from everywhere, and people commit to decisions they helped shape.</p>
+
+  <h2>3. Team health is measured, not guessed</h2>
+  <p>I use regular team health checks: each team rates itself on a few simple dimensions, such as speed, fun, learning, codebase health and support. It gives a baseline, shows trends, and surfaces friction early, often before it shows up in delivery. It is also how I spot where a team is missing a skill, not just where it is struggling.</p>
+
+  <h2>4. You build it, you run it, you own it</h2>
+  <p>Teams own their services in production, including reliability. In one organisation the whole team opted into 24/7 on-call, voluntarily and paid. Ownership changes how people design: when you are the one woken up at night, you build for operability. A golden path built with the platform team meant a new service could reach production within a day, so teams could focus on business logic.</p>
+
+  <h2>5. Incidents are for learning</h2>
+  <p>We run post-mortems and learning reviews, also for minor incidents, and across teams. No blame, clear actions. On the new platform we had a single major incident during my time.</p>
+
+  <h2>6. Security and cost are everyone's job</h2>
+  <ul>
+    <li><strong>Security is a non-negotiable requirement,</strong> a standing topic in health checks, retrospectives and reviews, backed by automated code scanning and regular penetration tests.</li>
+    <li><strong>Cost is a team metric.</strong> Cloud cost retrospectives show every team what its part of the system costs, and the team decides by value what to change.</li>
+  </ul>
+
+  <h2>7. Knowledge is shared on purpose</h2>
+  <p>Mentoring, pairing and knowledge sharing remove key-person dependencies.</p>
+
+  <h2>What I've learned</h2>
+  <ul>
+    <li>Culture shows in small, repeated habits, not in values on a wall.</li>
+    <li>Measure team health the same way every time. The trend matters more than any single score.</li>
+    <li>Ownership only works when teams also get the tools to own: a golden path, visibility of cost, and the authority to decide.</li>
+  </ul>
+
+  <h2>Questions I usually get</h2>
+  <ul>
+    <li><strong>How do you get people to opt into on-call?</strong> By making it fair (paid, shared, with good tooling) and by making the platform reliable enough that on-call is rarely painful.</li>
+    <li><strong>Doesn't writing decisions down slow things down?</strong> A good decision record takes an hour. Re-arguing the same decision six months later takes much longer.</li>
+    <li><strong>How do you know culture is improving?</strong> Health check trends, attrition, how often incidents repeat, and whether people bring ideas to the forums.</li>
+  </ul>
+<section class="more"><h2>More in Leading through change</h2><ul><li><a href="/writing/first-90-days.html">My first 90 days as Head of Engineering or CTO</a></li><li><a href="/writing/leadership-challenges.html">Leadership challenges and how I approach them</a></li><li><a href="/writing/empowering-leaders.html">Empowering leaders</a></li><li><a href="/writing/project-passport.html">The project passport: turning a struggling team or project around</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/writing/project-passport.html"><span>Previous</span>The project passport: turning a struggling team or project around</a><a class="next" href="/writing/board-and-budget.html"><span>Next</span>Working with the board, and the money</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/lab/">Lab</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

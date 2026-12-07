@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Passport – Sujay Kher</title>
+<meta name="description" content="The project passport: one document that makes a struggling team or project visible and turns it around, with an illustrative example.">
+<link rel="canonical" href="https://sujaykher.de/writing/project-passport.html">
+<meta property="og:title" content="Project Passport – Sujay Kher">
+<meta property="og:description" content="The project passport: one document that makes a struggling team or project visible and turns it around, with an illustrative example.">
+<meta property="og:url" content="https://sujaykher.de/writing/project-passport.html">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/decisions/">Decisions</a><a href="/lab/">Lab</a><a href="/about/">About</a></nav>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> Leading through change</p>
+<h1>The project passport: turning a struggling team or project around</h1>
+  <p class="lede">A single document I use when a team or project is not performing. It makes the problem, the cost of waiting, the plan and the open questions visible on one page, so leadership can decide and the team can see where it is heading.</p>
+
+  <div class="numbers">
+    <div><strong>1</strong><span>document for problem, plan and owners</span></div>
+    <div><strong>3</strong><span>horizons: 3 months, 12 months, 1–3 years</span></div>
+    <div><strong>Measurable</strong><span>goals for every horizon</span></div>
+    <div><strong>Open</strong><span>questions listed, with owners and dates</span></div>
+  </div>
+
+  <h2>Why a passport</h2>
+  <p>Stalled teams rarely lack effort. They lack a clear mission, a working model, someone setting priorities, and a visible path forward. Those gaps sit across several people's desks, so nobody fixes them. A passport puts everything on one page that both the team and leadership read, and it turns a vague feeling ("motivation is going down") into decisions someone has to make.</p>
+
+  <h2>What goes into it</h2>
+  <figure>
+    <svg viewBox="0 0 720 170" role="img" aria-label="Passport sections: problem and cost of delay, solution and benefits, measurable goals, people and working model, risks and open questions, roadmap and next steps">
+      <rect class="s" x="10" y="10" width="226" height="70" rx="8"/><text x="123" y="40" text-anchor="middle">Problem</text><text class="m" x="123" y="60" text-anchor="middle">situation + cost of delay</text>
+      <rect class="b" x="247" y="10" width="226" height="70" rx="8"/><text x="360" y="40" text-anchor="middle">Solution</text><text class="m" x="360" y="60" text-anchor="middle">and value for each group</text>
+      <rect class="b" x="484" y="10" width="226" height="70" rx="8"/><text x="597" y="40" text-anchor="middle">Measurable goals</text><text class="m" x="597" y="60" text-anchor="middle">3 months · 12 months · 1–3 years</text>
+      <rect class="b" x="10" y="90" width="226" height="70" rx="8"/><text x="123" y="120" text-anchor="middle">People and working model</text><text class="m" x="123" y="140" text-anchor="middle">skills, roles, rituals</text>
+      <rect class="b" x="247" y="90" width="226" height="70" rx="8"/><text x="360" y="120" text-anchor="middle">Risks and open questions</text><text class="m" x="360" y="140" text-anchor="middle">with owners and dates</text>
+      <rect class="s" x="484" y="90" width="226" height="70" rx="8"/><text x="597" y="120" text-anchor="middle">Milestones and next steps</text><text class="m" x="597" y="140" text-anchor="middle">week 1 is concrete</text>
+    </svg>
+    <figcaption>Six blocks. The problem and the next steps carry the most weight.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Problem and cost of delay.</strong> The situation in plain words, and what happens if we do nothing: for the team, for the business, for the people depending on it.</li>
+    <li><strong>Solution and value.</strong> What we propose, and what it brings for the company, for the teams we serve, and for the team itself.</li>
+    <li><strong>Measurable goals per horizon.</strong> Concrete for the next three months, lighter for the next year, direction only beyond that, and revisited as we learn.</li>
+    <li><strong>People and working model.</strong> Current skills as a simple matrix, who does what, and how the team works day to day.</li>
+    <li><strong>Stakeholders and dependencies.</strong> Who is involved, who is informed, and which dependency could block us, with a mitigation for each.</li>
+    <li><strong>Open questions.</strong> Each with a priority and a target date. Most stalled teams are stalled on an unanswered question.</li>
+    <li><strong>The team's own voice.</strong> Concerns from the team health check, each mapped to an action.</li>
+    <li><strong>Milestones and next steps.</strong> Week one is specific enough that it can start on Monday.</li>
+  </ul>
+
+  <h2>How it works: an illustrative example</h2>
+  <p class="note">A made-up but typical case, to show how the passport is filled in. The same structure works for any team or project that is not performing.</p>
+  <p>A new stock service has replaced part of an old system. Since go-live it fails several times a week: stock levels are wrong, orders are oversold, and support tickets pile up. The team is firefighting, every fix seems to break something else, and other teams have stopped trusting the service.</p>
+  <table>
+    <tr><th>Passport block</th><th>What it says</th></tr>
+    <tr><td>Problem</td><td>The stock service fails several times a week. The team spends most of its time on incidents, and nobody owns the root causes.</td></tr>
+    <tr><td>Cost of delay</td><td>Oversold orders and refunds, more support tickets, lost trust from the teams that depend on the service, and a team that is burning out.</td></tr>
+    <tr><td>Solution</td><td>Stabilise first: pause new features for a fixed period, run post-mortems on the top incidents, add monitoring and alerts on stock accuracy, and fix the biggest causes one by one. Then hand back to normal delivery with clear ownership.</td></tr>
+    <tr><td>Measurable goals</td><td>3 months: incidents down clearly, stock accuracy measured every day. 12 months: the service meets an agreed reliability target, and new features ship again without breaking it.</td></tr>
+    <tr><td>People and working model</td><td>Who owns which part; skill gaps such as observability or the old system's data; a short daily incident review while stabilising.</td></tr>
+    <tr><td>Stakeholders and risks</td><td>The teams that use the service, product, support. Risk: pressure to restart features too early. Mitigation: an agreed exit rule for the stabilisation phase.</td></tr>
+    <tr><td>Open questions</td><td>Who decides when features restart? Does the old system stay as a fallback? Each with an owner and a date.</td></tr>
+    <tr><td>Team's own voice</td><td>From the health check: "we only firefight", "requirements keep changing". Each mapped to an action.</td></tr>
+    <tr><td>Next steps</td><td>Week 1: freeze agreed, top five incidents listed with owners, stock accuracy dashboard started.</td></tr>
+  </table>
+  <figure>
+    <svg viewBox="0 0 720 100" role="img" aria-label="Three phases: stabilise, own, improve">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="s" x="10" y="15" width="200" height="70" rx="8"/><text x="110" y="45" text-anchor="middle">Stabilise</text><text class="m" x="110" y="65" text-anchor="middle">stop the bleeding</text>
+      <path class="a" d="M210 50 H246"/>
+      <rect class="b" x="250" y="15" width="200" height="70" rx="8"/><text x="350" y="45" text-anchor="middle">Own</text><text class="m" x="350" y="65" text-anchor="middle">clear owners, root causes fixed</text>
+      <path class="a" d="M450 50 H486"/>
+      <rect class="b" x="490" y="15" width="220" height="70" rx="8"/><text x="600" y="45" text-anchor="middle">Improve</text><text class="m" x="600" y="65" text-anchor="middle">features again, trust rebuilt</text>
+    </svg>
+    <figcaption>The passport makes the phases and the exit rule for each one visible to everyone.</figcaption>
+  </figure>
+
+  <h2>What I've learned</h2>
+  <ul>
+    <li>Writing the cost of delay down changes the conversation. "The service is unstable" becomes "we refund oversold orders every week".</li>
+    <li>Put the team's own words in the document. When people see their concerns next to concrete actions, trust comes back before anything else has changed.</li>
+    <li>Week one has to be concrete. A plan that starts "next quarter" never starts.</li>
+  </ul>
+<section class="more"><h2>More in Leading through change</h2><ul><li><a href="/writing/first-90-days.html">My first 90 days as Head of Engineering or CTO</a></li><li><a href="/writing/leadership-challenges.html">Leadership challenges and how I approach them</a></li><li><a href="/writing/empowering-leaders.html">Empowering leaders</a></li><li><a href="/writing/engineering-culture.html">How I build engineering culture</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/writing/empowering-leaders.html"><span>Previous</span>Empowering leaders</a><a class="next" href="/writing/engineering-culture.html"><span>Next</span>How I build engineering culture</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/lab/">Lab</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
