@@ -134,3 +134,5 @@ ul.principles.rows li .pic { width: 40px; height: 40px; fill: none; stroke: var(
 
 .hero h1.headline { font-size: 2.6rem; line-height: 1.12; margin: 6px 0 14px; max-width: 24ch; }
 @media (max-width: 760px) { .hero h1.headline { font-size: 2rem; } }
+
+.pub { color: var(--muted); font-size: 0.88rem; margin: -4px 0 12px; }
