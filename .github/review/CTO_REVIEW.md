@@ -35,7 +35,10 @@ Read the diff, then the changed pages in full, then the home page
    and some Python. No "open to roles" or availability line.
 7. **Tone.** Warm, respectful, first person, never arrogant. Plain English,
    short sentences, no AI-sounding phrasing or em-dash chains.
-8. **Craft.** Broken links, missing redirects for moved URLs, missing
+8. **Craft.** Pages that only hold a meta refresh and a canonical link are
+   deliberate redirect stubs for old URLs; keep them, never suggest deleting
+   them.
+   Also: Broken links, missing redirects for moved URLs, missing
    page titles or descriptions, mobile layout problems visible in the HTML.
 
 9. **Proactive suggestions.** Do not only judge the diff. Propose what would
