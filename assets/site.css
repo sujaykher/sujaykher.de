@@ -111,3 +111,7 @@ ol.timeline .yrs { color: var(--muted); font-variant-numeric: tabular-nums; }
 .motto-sub { color: var(--muted); margin: 0 0 18px; }
 ul.principles.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { ul.principles.three { grid-template-columns: 1fr; } }
+ul.principles.rows { grid-template-columns: 1fr; gap: 0; }
+ul.principles.rows li { display: grid; grid-template-columns: 240px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ul.principles.rows strong { margin: 0; }
+@media (max-width: 760px) { ul.principles.rows li { grid-template-columns: 1fr; gap: 2px; } }
