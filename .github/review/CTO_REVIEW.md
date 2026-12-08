@@ -33,13 +33,25 @@ Read the diff, then the changed pages in full, then the home page
 8. **Craft.** Broken links, missing redirects for moved URLs, missing
    page titles or descriptions, mobile layout problems visible in the HTML.
 
+9. **Proactive suggestions.** Do not only judge the diff. Propose what would
+   make the site stronger for a CTO reader: a missing story, a weak page to
+   rewrite or merge, a better order, a sharper headline. Base ideas only on
+   what the site already says; never invent experience. Mark anything that
+   needs new facts as "ask Sujay".
+
 ## Output
 
-Post one PR comment, under 400 words:
+For each must-fix or should-fix item on a changed line, also post an inline
+comment with a GitHub suggestion block holding the exact replacement text,
+so it can be applied with one click.
+
+Then post one summary PR comment, under 500 words:
 
 - **Verdict:** approve / approve with changes / do not merge, in one line.
 - **Must fix** (blocks merge), ranked, each with a quote and a concrete fix.
 - **Should fix**, ranked.
 - **Cut** (unnecessary content).
 - **Numbers to confirm** (list).
+- **Suggestions** (up to 3 proactive ideas beyond this diff, ranked by
+  impact on a CTO reader, each with a one-line reason).
 - **Keep** (one thing that works and must not change).
