@@ -128,7 +128,7 @@ ul.principles.rows li .pic { width: 40px; height: 40px; fill: none; stroke: var(
 
 /* hero portrait */
 .who { display: flex; align-items: center; gap: 22px; margin-bottom: 24px; }
-.who img { width: 96px; height: 96px; border-radius: 50%; flex: none; }
+.who img { width: 96px; height: 96px; border-radius: 50%; flex: none; border: 1px solid var(--line); box-sizing: border-box; }
 .who h1, .who .lede { margin: 0; }
 @media (max-width: 760px) { .who img { width: 72px; height: 72px; } .hero .buttons { display: flex; flex-wrap: wrap; gap: 10px; } .hero .buttons .btn { flex: 1 1 auto; text-align: center; } }
 
