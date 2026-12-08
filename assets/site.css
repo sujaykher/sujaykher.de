@@ -127,7 +127,10 @@ ul.principles.rows li .pic { width: 40px; height: 40px; fill: none; stroke: var(
 @media (max-width: 760px) { ul.principles.rows li { grid-template-columns: 44px 1fr; } ul.principles.rows li span { grid-column: 2; } ul.principles.rows li .pic { width: 34px; height: 34px; grid-row: span 2; } }
 
 /* hero portrait */
-.hero .who { display: flex; align-items: center; gap: 22px; }
-.hero .who img { width: 96px; height: 96px; border-radius: 50%; flex: none; }
-.hero .who h1 { margin: 0; }
-@media (max-width: 760px) { .hero .who img { width: 72px; height: 72px; } .hero .buttons { display: flex; flex-wrap: wrap; gap: 10px; } .hero .buttons .btn { flex: 1 1 auto; text-align: center; } }
+.who { display: flex; align-items: center; gap: 22px; margin-bottom: 24px; }
+.who img { width: 96px; height: 96px; border-radius: 50%; flex: none; }
+.who h1, .who .lede { margin: 0; }
+@media (max-width: 760px) { .who img { width: 72px; height: 72px; } .hero .buttons { display: flex; flex-wrap: wrap; gap: 10px; } .hero .buttons .btn { flex: 1 1 auto; text-align: center; } }
+
+.hero h1.headline { font-size: 2.6rem; line-height: 1.12; margin: 6px 0 14px; max-width: 24ch; }
+@media (max-width: 760px) { .hero h1.headline { font-size: 2rem; } }
