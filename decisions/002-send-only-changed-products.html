@@ -5,10 +5,10 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADR-002: Detect changes by hash and send only changed products – Sujay Kher</title>
-<meta name="description" content="Detect changes by hash and send only changed products">
+<meta name="description" content="Decision record: sending only products that actually changed, detected by a content hash, instead of pushing the full catalogue every time.">
 <link rel="canonical" href="https://sujaykher.de/decisions/002-send-only-changed-products.html">
 <meta property="og:title" content="ADR-002: Detect changes by hash and send only changed products – Sujay Kher">
-<meta property="og:description" content="Detect changes by hash and send only changed products">
+<meta property="og:description" content="Decision record: sending only products that actually changed, detected by a content hash, instead of pushing the full catalogue every time.">
 <meta property="og:url" content="https://sujaykher.de/decisions/002-send-only-changed-products.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
@@ -56,7 +56,7 @@
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 
 main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em} pre{overflow-x:auto;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px} .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 20px;overflow-x:auto} .diagram svg{max-width:100%;height:auto}</style>
-<link rel="stylesheet" href="/assets/site.css?v=9b551d59">
+<link rel="stylesheet" href="/assets/site.css?v=a77464ee">
 </head>
 <body>
 <header class="site"><div class="bar">
