@@ -109,6 +109,7 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <ul>
 <li>Product data is read from the monolith and passes through small steps: mapping, translation, validation and enrichment.</li>
 <li>The result is stored as one document per product, with metadata in a relational database.</li>
+<li>Price is fetched as part of the product step and travels with the product, never as a separate message. So a price can never reach a marketplace before its product, and ordering between the two is not a problem to solve.</li>
 <li>A channel-agnostic sender applies a per-channel template.</li>
 <li>Each brand publishes to a topic, and each brand channel subscribes with its own queue (publish/subscribe fan-out). Failed messages go to dead-letter queues.</li>
 <li>An admin console manages channels, templates and troubleshooting.</li>
@@ -118,6 +119,7 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <ul>
 <li>Good: a new channel or sub-channel is mostly configuration and a template, not code. The producer never changes when a channel is added.</li>
 <li>Good: each product can be re-sent or debugged on its own.</li>
+<li>Good: no ordering problem between product and price, because they travel together.</li>
 <li>Good: about 3 seconds or less per product through the pipeline.</li>
 <li>Bad: many topics and queues to watch and pay for.</li>
 <li>Bad: a chain of small steps is harder to trace, so we logged the whole flow centrally.</li>

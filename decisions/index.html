@@ -73,6 +73,7 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <tr>
 <th>#</th>
 <th>Decision</th>
+<th>Year</th>
 <th>Area</th>
 <th>Status</th>
 </tr>
@@ -80,30 +81,35 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <tbody><tr>
 <td><a href="001-event-driven-product-distribution.html">001</a></td>
 <td>Distribute product data through an event-driven pipeline outside the monolith</td>
+<td>2020</td>
 <td>Architecture</td>
 <td>Accepted, partly superseded by 003</td>
 </tr>
 <tr>
 <td><a href="002-send-only-changed-products.html">002</a></td>
 <td>Detect changes by hash and send only changed products</td>
+<td>2020</td>
 <td>Architecture</td>
 <td>Accepted</td>
 </tr>
 <tr>
 <td><a href="003-serverless-only-for-spiky-work.html">003</a></td>
 <td>Use serverless only for spiky work; run steady workloads on containers</td>
+<td>2020–2024</td>
 <td>Platform</td>
 <td>Accepted, partly supersedes 001</td>
 </tr>
 <tr>
 <td><a href="004-modular-monolith-for-fulfilment-integration.html">004</a></td>
 <td>Build the fulfilment integration as a modular monolith</td>
+<td>2024</td>
 <td>Architecture</td>
 <td>Accepted</td>
 </tr>
 <tr>
 <td><a href="005-persist-before-queue-with-dead-letter.html">005</a></td>
 <td>Persist every order before queueing; bounded retries, then a dead-letter queue, on a managed queue</td>
+<td>2024</td>
 <td>Architecture</td>
 <td>Accepted</td>
 </tr>
