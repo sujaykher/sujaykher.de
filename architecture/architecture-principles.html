@@ -5,10 +5,10 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture principles teams can use – Sujay Kher</title>
-<meta name="description" content="Nine architecture principles we defined with architects and teams, mapped to the design patterns that implement them and the outcomes they buy, with the trade-offs we accepted.">
+<meta name="description" content="Architecture principles for two contexts, scaling a SaaS platform and modernising a legacy core, each mapped to design patterns, outcomes and the price we accepted.">
 <link rel="canonical" href="https://sujaykher.de/architecture/architecture-principles.html">
 <meta property="og:title" content="Architecture principles teams can use – Sujay Kher">
-<meta property="og:description" content="Nine architecture principles we defined with architects and teams, mapped to the design patterns that implement them and the outcomes they buy, with the trade-offs we accepted.">
+<meta property="og:description" content="Architecture principles for two contexts, scaling a SaaS platform and modernising a legacy core, each mapped to design patterns, outcomes and the price we accepted.">
 <meta property="og:url" content="https://sujaykher.de/architecture/architecture-principles.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
@@ -70,7 +70,8 @@
 <p class="lede">Principles on their own are slogans. What made ours useful was linking each one to the design patterns that implement it and to the outcomes it buys. Then a team can see why a rule exists and what it gets them.</p>
 <p>We defined these together: architects, engineers and engineering leaders, in the same "engineering together" way we made most decisions. They fitted a multi-tenant SaaS platform with heavy data flows and many independent teams. Another organisation should weigh them differently, and I would too.</p>
 
-<h2>Principle, pattern, outcome</h2>
+<h2>Context A: scaling a SaaS platform</h2>
+<p>Many teams, large and spiky data flows, many customers sharing one platform. The job was to grow without slowing teams down.</p>
 <figure>
 <div style="overflow-x:auto"><svg viewBox="0 0 760 640" role="img" aria-label="Map from architecture principles to design patterns to outcomes" style="min-width:680px">
 <g fill="none" stroke-width="2.2" opacity=".55">
@@ -171,7 +172,7 @@
 </figure>
 <p>The outcomes fall into three groups: for engineers (maintainability, testability, observability, less to operate), for customers (resilience, availability, performance), and for growth (scalability, elasticity, agility, data you can use).</p>
 
-<h2>The nine principles</h2>
+<h3 style="margin-top:28px">The nine principles</h3>
 <h3>1. Services scale in and out automatically</h3>
 <p>Design for horizontal, automatic scaling from day one. Adding it later costs more than building it in, and auto-scaling also replaces unhealthy nodes, so it buys resilience too.</p>
 <p class="note"><strong>Patterns:</strong> Auto-scaling, a queue to buffer demand, event-driven flow. <strong>The price:</strong> More moving parts to monitor; scaling triggers need good data.</p>
@@ -199,6 +200,128 @@
 <h3>9. Decide with data</h3>
 <p>Instrument services so teams can see load, behaviour, reliability and cost, and decide from evidence.</p>
 <p class="note"><strong>Patterns:</strong> Operational metrics, distributed tracing, log aggregation. <strong>The price:</strong> Instrumentation is work that never shows up as a feature.</p>
+
+<h2>Context B: modernising a legacy core</h2>
+<p>One large, critical system that many people depend on every day. Outages were not acceptable, and old and new had to run side by side for a long time. Here the weights were different: safe change, clean data and a full audit trail came before speed. With the architects and teams, we proposed nine principles for the target architecture and mapped them the same way.</p>
+<p>We did not start from a blank page. Two inputs shaped them: guiding principles for how we work, adapted from the agile architecture principles in SAFe (Dean Leffingwell, <em>SAFe 4.5 Reference Guide</em>), and the company's own focus areas for what mattered most to the business. The architecture principles are where the two meet. This was still at the proposal stage when I left, so it shows the design thinking, not results. The approach is in <a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>.</p>
+<figure>
+<div style="overflow-x:auto"><svg viewBox="0 0 760 584" role="img" aria-label="Map from modernisation principles to patterns to outcomes" style="min-width:680px">
+<g fill="none" stroke-width="2.2" opacity=".55">
+<path stroke="#4e79a7" d="M210 51 C255.0 51 255.0 37 300 37"/>
+<path stroke="#e15759" d="M210 112 C255.0 112 255.0 72 300 72"/>
+<path stroke="#e15759" d="M210 112 C255.0 112 255.0 107 300 107"/>
+<path stroke="#e15759" d="M210 112 C255.0 112 255.0 141 300 141"/>
+<path stroke="#f28e2b" d="M210 174 C255.0 174 255.0 176 300 176"/>
+<path stroke="#f28e2b" d="M210 174 C255.0 174 255.0 210 300 210"/>
+<path stroke="#76b7b2" d="M210 235 C255.0 235 255.0 245 300 245"/>
+<path stroke="#76b7b2" d="M210 235 C255.0 235 255.0 280 300 280"/>
+<path stroke="#59a14f" d="M210 297 C255.0 297 255.0 314 300 314"/>
+<path stroke="#59a14f" d="M210 297 C255.0 297 255.0 349 300 349"/>
+<path stroke="#9c755f" d="M210 359 C255.0 359 255.0 384 300 384"/>
+<path stroke="#9c755f" d="M210 359 C255.0 359 255.0 418 300 418"/>
+<path stroke="#edc948" d="M210 420 C255.0 420 255.0 453 300 453"/>
+<path stroke="#ff9da7" d="M210 482 C255.0 482 255.0 487 300 487"/>
+<path stroke="#ff9da7" d="M210 482 C255.0 482 255.0 522 300 522"/>
+<path stroke="#7f7f7f" d="M210 543 C255.0 543 255.0 557 300 557"/>
+<path stroke="var(--muted)" d="M490 37 C535.0 37 535.0 45 580 45"/>
+<path stroke="var(--muted)" d="M490 37 C535.0 37 535.0 96 580 96"/>
+<path stroke="var(--muted)" d="M490 72 C535.0 72 535.0 146 580 146"/>
+<path stroke="var(--muted)" d="M490 107 C535.0 107 535.0 146 580 146"/>
+<path stroke="var(--muted)" d="M490 107 C535.0 107 535.0 549 580 549"/>
+<path stroke="var(--muted)" d="M490 141 C535.0 141 535.0 196 580 196"/>
+<path stroke="var(--muted)" d="M490 176 C535.0 176 535.0 146 580 146"/>
+<path stroke="var(--muted)" d="M490 176 C535.0 176 535.0 96 580 96"/>
+<path stroke="var(--muted)" d="M490 210 C535.0 210 535.0 247 580 247"/>
+<path stroke="var(--muted)" d="M490 245 C535.0 245 535.0 196 580 196"/>
+<path stroke="var(--muted)" d="M490 245 C535.0 245 535.0 247 580 247"/>
+<path stroke="var(--muted)" d="M490 280 C535.0 280 535.0 96 580 96"/>
+<path stroke="var(--muted)" d="M490 314 C535.0 314 535.0 297 580 297"/>
+<path stroke="var(--muted)" d="M490 314 C535.0 314 535.0 347 580 347"/>
+<path stroke="var(--muted)" d="M490 349 C535.0 349 535.0 297 580 297"/>
+<path stroke="var(--muted)" d="M490 384 C535.0 384 535.0 247 580 247"/>
+<path stroke="var(--muted)" d="M490 384 C535.0 384 535.0 146 580 146"/>
+<path stroke="var(--muted)" d="M490 418 C535.0 418 535.0 247 580 247"/>
+<path stroke="var(--muted)" d="M490 453 C535.0 453 535.0 448 580 448"/>
+<path stroke="var(--muted)" d="M490 487 C535.0 487 535.0 498 580 498"/>
+<path stroke="var(--muted)" d="M490 487 C535.0 487 535.0 398 580 398"/>
+<path stroke="var(--muted)" d="M490 522 C535.0 522 535.0 498 580 498"/>
+<path stroke="var(--muted)" d="M490 557 C535.0 557 535.0 549 580 549"/>
+<path stroke="var(--muted)" d="M490 557 C535.0 557 535.0 448 580 448"/>
+</g>
+<rect x="206" y="39" width="4" height="24" fill="#4e79a7"/><text x="200" y="55" text-anchor="end" style="font-size:11.5px">1 · Services per domain</text>
+<rect x="206" y="100" width="4" height="24" fill="#e15759"/><text x="200" y="116" text-anchor="end" style="font-size:11.5px">2 · API first</text>
+<rect x="206" y="162" width="4" height="24" fill="#f28e2b"/><text x="200" y="178" text-anchor="end" style="font-size:11.5px">3 · Event-driven integration</text>
+<rect x="206" y="223" width="4" height="24" fill="#76b7b2"/><text x="200" y="239" text-anchor="end" style="font-size:11.5px">4 · Data ownership, read models</text>
+<rect x="206" y="285" width="4" height="24" fill="#59a14f"/><text x="200" y="301" text-anchor="end" style="font-size:11.5px">5 · One default database</text>
+<rect x="206" y="347" width="4" height="24" fill="#9c755f"/><text x="200" y="363" text-anchor="end" style="font-size:11.5px">6 · Secure by default</text>
+<rect x="206" y="408" width="4" height="24" fill="#edc948"/><text x="200" y="424" text-anchor="end" style="font-size:11.5px">7 · End-to-end observability</text>
+<rect x="206" y="470" width="4" height="24" fill="#ff9da7"/><text x="200" y="486" text-anchor="end" style="font-size:11.5px">8 · Migrate step by step</text>
+<rect x="206" y="531" width="4" height="24" fill="#7f7f7f"/><text x="200" y="547" text-anchor="end" style="font-size:11.5px">9 · You build it, you run it</text>
+<text x="395.0" y="41" text-anchor="middle" style="font-size:11.5px">Service per business domain</text>
+<text x="395.0" y="76" text-anchor="middle" style="font-size:11.5px">Contracts in Git</text>
+<text x="395.0" y="111" text-anchor="middle" style="font-size:11.5px">Contract tests in CI</text>
+<text x="395.0" y="145" text-anchor="middle" style="font-size:11.5px">Idempotency keys</text>
+<text x="395.0" y="180" text-anchor="middle" style="font-size:11.5px">Domain events</text>
+<text x="395.0" y="214" text-anchor="middle" style="font-size:11.5px">Events as audit trail</text>
+<text x="395.0" y="249" text-anchor="middle" style="font-size:11.5px">One owner per data set</text>
+<text x="395.0" y="284" text-anchor="middle" style="font-size:11.5px">Read models</text>
+<text x="395.0" y="318" text-anchor="middle" style="font-size:11.5px">One distributed SQL default</text>
+<text x="395.0" y="353" text-anchor="middle" style="font-size:11.5px">Exceptions by decision record</text>
+<text x="395.0" y="388" text-anchor="middle" style="font-size:11.5px">One gateway in</text>
+<text x="395.0" y="422" text-anchor="middle" style="font-size:11.5px">Security baseline per service</text>
+<text x="395.0" y="457" text-anchor="middle" style="font-size:11.5px">Tracing across services</text>
+<text x="395.0" y="491" text-anchor="middle" style="font-size:11.5px">Old and new side by side</text>
+<text x="395.0" y="526" text-anchor="middle" style="font-size:11.5px">Cutover with rollback</text>
+<text x="395.0" y="561" text-anchor="middle" style="font-size:11.5px">Teams on call</text>
+<rect x="580" y="35" width="4" height="20" fill="var(--accent)"/><text x="590" y="49" style="font-size:12px;font-weight:600">Team autonomy</text>
+<rect x="580" y="86" width="4" height="20" fill="var(--accent)"/><text x="590" y="100" style="font-size:12px;font-weight:600">Independent scale</text>
+<rect x="580" y="136" width="4" height="20" fill="var(--accent)"/><text x="590" y="150" style="font-size:12px;font-weight:600">Loose coupling</text>
+<rect x="580" y="186" width="4" height="20" fill="var(--accent)"/><text x="590" y="200" style="font-size:12px;font-weight:600">Data integrity</text>
+<rect x="580" y="237" width="4" height="20" fill="var(--accent)"/><text x="590" y="251" style="font-size:12px;font-weight:600">Audit and compliance</text>
+<rect x="580" y="287" width="4" height="20" fill="var(--accent)"/><text x="590" y="301" style="font-size:12px;font-weight:600">Simpler operations</text>
+<rect x="580" y="337" width="4" height="20" fill="var(--accent)"/><text x="590" y="351" style="font-size:12px;font-weight:600">Cost control</text>
+<rect x="580" y="388" width="4" height="20" fill="var(--accent)"/><text x="590" y="402" style="font-size:12px;font-weight:600">Availability</text>
+<rect x="580" y="438" width="4" height="20" fill="var(--accent)"/><text x="590" y="452" style="font-size:12px;font-weight:600">Fast incident detection</text>
+<rect x="580" y="488" width="4" height="20" fill="var(--accent)"/><text x="590" y="502" style="font-size:12px;font-weight:600">Low-risk migration</text>
+<rect x="580" y="539" width="4" height="20" fill="var(--accent)"/><text x="590" y="553" style="font-size:12px;font-weight:600">Quality</text>
+<text x="200" y="12" text-anchor="end" class="m">PRINCIPLE</text><text x="395.0" y="12" text-anchor="middle" class="m">PATTERN</text><text x="590" y="12" class="m">OUTCOME</text></svg></div>
+<figcaption>Context B (proposed): principles, the patterns that carry them, and what each is meant to buy.</figcaption>
+</figure>
+<h3 style="margin-top:28px">The nine proposed principles</h3>
+<h3>1. Microservices per domain</h3>
+<p>Service boundaries follow the business, so a team can change its domain without waiting for others.</p>
+<p class="note"><strong>Patterns:</strong> One service per business domain, owned by one team. <strong>The price:</strong> More to operate, and some code repeated across services.</p>
+<h3>2. API first</h3>
+<p>The contract comes before the code, so services stay loosely coupled.</p>
+<p class="note"><strong>Patterns:</strong> OpenAPI contracts kept in Git next to the code; consumer-driven contract tests planned for CI, so a change cannot silently break a consumer; versioned schemas, where a breaking change needs a <a href="/decisions/">decision record</a>; idempotency keys on create and update. <strong>The price:</strong> API design takes time up front, and synchronous calls add latency.</p>
+<h3>3. Event-driven integration</h3>
+<p>Services tell each other what happened instead of calling each other for everything.</p>
+<p class="note"><strong>Patterns:</strong> Domain events between services; the event history doubles as an audit trail. <strong>The price:</strong> Eventual consistency, and flows that are harder to follow.</p>
+<h3>4. Data ownership and read models</h3>
+<p>Every data set has one owner. Others read from models built for their needs, never from someone else's tables.</p>
+<p class="note"><strong>Patterns:</strong> One owning service per data set; read models fed by events (CQRS where it pays). <strong>The price:</strong> Duplicated data, and CQRS complexity.</p>
+<h3>5. One default database, with exceptions</h3>
+<p>One distributed SQL database by default keeps operations simple and costs predictable. A specialised store is allowed when a team shows it needs one.</p>
+<p class="note"><strong>Patterns:</strong> A default every team gets for free; exceptions argued in a decision record. Before committing, we performance-tested two data models on it. <strong>The price:</strong> For some workloads a specialised database would be faster.</p>
+<h3>6. Security and privacy by default</h3>
+<p>Secure is the starting point, not a review at the end.</p>
+<p class="note"><strong>Patterns:</strong> One gateway as the only way in, with authentication, rate limits and logging in one place; a security baseline every service starts from. <strong>The price:</strong> Some performance overhead, and more to operate.</p>
+<h3>7. End-to-end observability</h3>
+<p>Follow a request across every service, so incidents are found fast and decisions use real data.</p>
+<p class="note"><strong>Patterns:</strong> Tracing, metrics and logs across service boundaries. <strong>The price:</strong> The observability stack costs money.</p>
+<h3>8. Incremental, coexistent migration</h3>
+<p>Move one piece at a time while the old system keeps working.</p>
+<p class="note"><strong>Patterns:</strong> Old and new running side by side; cutover piece by piece, with a way back. <strong>The price:</strong> Running two worlds for a while.</p>
+<h3>9. You build it, you run it</h3>
+<p>The team that builds a service owns it in production.</p>
+<p class="note"><strong>Patterns:</strong> Teams on call for their own services, once they are trained for it. <strong>The price:</strong> On-call load, and training before teams are ready for it.</p>
+
+<h2>Same idea, different weights</h2>
+<ul>
+<li><strong>A optimised for scale and team speed:</strong> auto-scaling, managed services, limiting the blast radius.</li>
+<li><strong>B optimised for safe change and clean data:</strong> contracts before code, one owner per data set, an audit trail, and migration in small steps.</li>
+<li>Both share the same core: boundaries follow the business, teams own what they build, decisions are written down, and every principle names its price.</li>
+</ul>
 
 <h2>How teams used them</h2>
 <ul>
