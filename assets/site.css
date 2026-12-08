@@ -136,3 +136,11 @@ ul.principles.rows li .pic { width: 40px; height: 40px; fill: none; stroke: var(
 @media (max-width: 760px) { .hero h1.headline { font-size: 2rem; } }
 
 .pub { color: var(--muted); font-size: 0.88rem; margin: -4px 0 12px; }
+
+:root[data-theme="light"] { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; color-scheme: light; }
+:root[data-theme="dark"] { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; color-scheme: dark; }
+.theme { background: none; border: 1px solid var(--line); border-radius: 999px; width: 30px; height: 30px; padding: 0; color: var(--muted); cursor: pointer; display: inline-grid; place-items: center; align-self: center; }
+.theme:hover { color: var(--text); }
+.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+header.site nav { margin-left: auto; }
+@media (max-width: 560px) { header.site nav { order: 3; width: 100%; margin-left: 0; } .theme { order: 2; } }
