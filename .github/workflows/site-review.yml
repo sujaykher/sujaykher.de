@@ -1,9 +1,13 @@
 name: Full site review
 
-# Run by hand: Actions tab > "Full site review" > Run workflow.
+# Runs every Saturday at 00:00 Berlin time (23:00 UTC Friday; 01:00 in summer time),
+# when weekly Claude credits are least likely to be needed. Can also be run by hand:
+# Actions tab > "Full site review" > Run workflow.
 # Sherpa reads the whole site (not a diff) and opens one GitHub issue with findings.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 23 * * 5'
 
 jobs:
   site-review:
@@ -14,8 +18,8 @@ jobs:
       issues: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: anthropics/claude-code-action@v1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
         env:
           GH_TOKEN: ${{ github.token }}
         with:
