@@ -1,0 +1,44 @@
+name: Full site review
+
+# Run by hand: Actions tab > "Full site review" > Run workflow.
+# Sherpa reads the whole site (not a diff) and opens one GitHub issue with findings.
+on:
+  workflow_dispatch:
+
+jobs:
+  site-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          prompt: |
+            Follow the brief in .github/review/CTO_REVIEW.md and the rules in .github/STYLE.md,
+            but this is a FULL SITE review, not a PR review. Read every content page:
+            index.html, about/, writing/, architecture/, perspectives/, decisions/ (skip pages that only
+            hold a meta refresh; they are deliberate redirect stubs).
+            Judge the site as one product, as a hiring CTO would:
+            1. First impression: what a CTO concludes from the home page in 30 seconds.
+            2. Across pages: repeated content or figures, sections that duplicate navigation,
+               inconsistent numbers or wording between pages, weak or near-empty pages, pages to merge or cut.
+            3. Per page: the one biggest problem (evidence, depth, tone, craft), with file and line.
+            4. Broken internal links and missing titles or descriptions.
+            5. Top 5 changes ranked by impact on hiring, each with effort (S/M/L).
+            Never suggest naming employers outside About and the home timeline, and never suggest new
+            facts; write "ask Sujay" instead.
+            Output: one GitHub issue, created with
+            gh issue create --title "Sherpa · full site review" --body-file <file>
+            Start the body with "**Sherpa · full site review**". Keep it under 900 words.
+          claude_args: |
+            --model sonnet
+            --max-turns 40
+            --allowedTools "Read,Grep,Glob,Write,Bash(gh issue create:*),Bash(ls:*)"
