@@ -107,3 +107,5 @@ ol.timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; 
 ol.timeline .yrs { color: var(--muted); font-variant-numeric: tabular-nums; }
 .contact-row a { margin-right: 4px; }
 @media (max-width: 760px) { .works { grid-template-columns: 1fr; } ul.principles { grid-template-columns: 1fr; } ol.timeline li { grid-template-columns: 1fr; gap: 2px; } }
+.motto { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
+.motto-sub { color: var(--muted); margin: 0 0 18px; }
