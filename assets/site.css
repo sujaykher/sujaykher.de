@@ -74,3 +74,8 @@ footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size:
 footer.site .bar { padding-top: 20px; padding-bottom: 32px; }
 footer.site p { margin: 0 0 6px; }
 footer.site a { color: var(--muted); }
+
+/* home positioning line and "all" links */
+.hero .position { font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; color: var(--text); margin: 0 0 16px; }
+p.all { margin: 10px 0 0; font-size: 0.92rem; }
+p.all a { text-decoration: none; }
