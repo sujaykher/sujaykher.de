@@ -40,6 +40,9 @@ Read the diff, then the changed pages in full, then the home page
    them.
    Also: Broken links, missing redirects for moved URLs, missing
    page titles or descriptions, mobile layout problems visible in the HTML.
+   Read every page the PR touches in full, not only the changed lines, and
+   flag sections that repeat the header or footer navigation, repeat the same
+   figure more than once, or add a heading with little content under it.
 
 9. **Proactive suggestions.** Do not only judge the diff. Propose what would
    make the site stronger for a CTO reader: a missing story, a weak page to
