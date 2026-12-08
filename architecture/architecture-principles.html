@@ -65,7 +65,7 @@
 </div></header>
 <main>
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Principles</p>
-<h1>Architecture principles teams can actually use</h1>
+<h1>Architecture principles teams can use</h1>
 <p class="pub">Published November 2026</p>
 <p class="lede">Principles on their own are slogans. What made ours useful was linking each one to the design patterns that implement it and to the outcomes it buys. Then a team can see why a rule exists and what it gets them.</p>
 <p>We defined these together: architects, engineers and engineering leaders, in the same "engineering together" way we made most decisions. They fitted a multi-tenant SaaS platform with heavy data flows and many independent teams. Another organisation should weigh them differently, and I would too.</p>
@@ -203,7 +203,7 @@
 
 <h2>Context B: modernising a legacy core</h2>
 <p>One large, critical system that many people depend on every day. Outages were not acceptable, and old and new had to run side by side for a long time. Here the weights were different: safe change, clean data and a full audit trail came before speed. With the architects and teams, we proposed nine principles for the target architecture and mapped them the same way.</p>
-<p>We did not start from a blank page. Two inputs shaped them: guiding principles for how we work, adapted from the agile architecture principles in SAFe (Dean Leffingwell, <em>SAFe 4.5 Reference Guide</em>), and the company's own focus areas for what mattered most to the business. The architecture principles are where the two meet. This was still at the proposal stage when I left, so it shows the design thinking, not results. The approach is in <a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>.</p>
+<p>We did not start from a blank page. Two inputs shaped them: guiding principles for how we work, adapted from the agile architecture principles in SAFe (Dean Leffingwell, <em>SAFe 4.5 Reference Guide</em>), and the business's own priorities. The architecture principles are where the two meet. These stayed proposals, so they show the design thinking, not results. The approach is in <a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>.</p>
 <figure>
 <div style="overflow-x:auto"><svg viewBox="0 0 760 584" role="img" aria-label="Map from modernisation principles to patterns to outcomes" style="min-width:680px">
 <g fill="none" stroke-width="2.2" opacity=".55">
@@ -318,8 +318,8 @@
 
 <h2>Same idea, different weights</h2>
 <ul>
-<li><strong>A optimised for scale and team speed:</strong> auto-scaling, managed services, limiting the blast radius.</li>
-<li><strong>B optimised for safe change and clean data:</strong> contracts before code, one owner per data set, an audit trail, and migration in small steps.</li>
+<li><strong>Context A optimised for scale and team speed:</strong> auto-scaling, managed services, limiting the blast radius.</li>
+<li><strong>Context B optimised for safe change and clean data:</strong> contracts before code, one owner per data set, an audit trail, and migration in small steps.</li>
 <li>Both share the same core: boundaries follow the business, teams own what they build, decisions are written down, and every principle names its price.</li>
 </ul>
 
