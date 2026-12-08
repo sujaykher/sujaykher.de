@@ -4,7 +4,7 @@ Keep every new page consistent with these rules. Source files live outside this 
 
 ## Voice
 - First person, plain English, short sentences. Evidence over adjectives (no "passionate", "world-class").
-- Numbers only from the facts bank, on the low side. No employer names in essays or decision records (About and the home timeline only). No client names, no internal figures.
+- Numbers only from the facts bank (kept outside this repo), never rounded up. No employer names in essays or decision records (About and the home timeline only). No client names, no internal figures.
 - Each essay opens with the situation, then what I did, then what I learned.
 
 ## Type

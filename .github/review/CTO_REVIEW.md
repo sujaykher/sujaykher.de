@@ -28,7 +28,7 @@ Read the diff, then the changed pages in full, then the home page
 4. **Necessity.** Is anything repeated, padded or off-message? Recommend
    cuts. Five principles is the maximum on the home page.
 5. **Confidentiality.** Articles and decision records must not name any
-   employer or client (employers appear only on the About page). No internal
+   employer or client (employers appear only on the About page and the home Experience timeline). No internal
    figures, system names or trade secrets. Flag anything that looks like
    one.
 6. **Claims he cannot back.** No implied hands-on skills beyond Java, PHP
