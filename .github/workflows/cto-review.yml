@@ -1,0 +1,68 @@
+name: CTO review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: cto-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  confidentiality:
+    # Deterministic check: fails if any banned term appears in the site.
+    # The list lives in the REVIEW_BANNED_TERMS secret (one term per line)
+    # so the names themselves are never published.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Scan for banned terms
+        env:
+          TERMS: ${{ secrets.REVIEW_BANNED_TERMS }}
+        run: |
+          if [ -z "$TERMS" ]; then echo "No REVIEW_BANNED_TERMS secret set; skipping."; exit 0; fi
+          hits=0
+          while IFS= read -r t; do
+            [ -z "$t" ] && continue
+            if grep -rliF --exclude-dir=.git --exclude=about.html --exclude-dir=about -- "$t" . >/dev/null; then
+              echo "::error::A banned term was found outside the About page."
+              hits=1
+            fi
+          done <<< "$TERMS"
+          exit $hits
+
+  cto-review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - name: Check token
+        id: tok
+        env:
+          T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "No CLAUDE_CODE_OAUTH_TOKEN secret yet; skipping review."; fi
+      - uses: actions/checkout@v6
+        if: steps.tok.outputs.ok == '1'
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        if: steps.tok.outputs.ok == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Follow the brief in .github/review/CTO_REVIEW.md.
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}
+            (diff: git diff origin/${{ github.base_ref }}...HEAD).
+            Post your review as one comment on the pull request with gh pr comment.
+          claude_args: |
+            --max-turns 20
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(gh pr comment:*),Bash(gh pr view:*),Bash(gh pr diff:*)"
