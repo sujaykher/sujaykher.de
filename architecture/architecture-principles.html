@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Architecture Principles – Sujay Kher</title>
-<meta name="description" content="Seven agile architecture principles and how I apply them with teams, with examples from my own work.">
+<title>Architecture principles teams can use – Sujay Kher</title>
+<meta name="description" content="Nine architecture principles we defined with architects and teams, mapped to the design patterns that implement them and the outcomes they buy, with the trade-offs we accepted.">
 <link rel="canonical" href="https://sujaykher.de/architecture/architecture-principles.html">
-<meta property="og:title" content="Architecture Principles – Sujay Kher">
-<meta property="og:description" content="Seven agile architecture principles and how I apply them with teams, with examples from my own work.">
+<meta property="og:title" content="Architecture principles teams can use – Sujay Kher">
+<meta property="og:description" content="Nine architecture principles we defined with architects and teams, mapped to the design patterns that implement them and the outcomes they buy, with the trade-offs we accepted.">
 <meta property="og:url" content="https://sujaykher.de/architecture/architecture-principles.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
@@ -65,66 +65,155 @@
 </div></header>
 <main>
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Principles</p>
-<h1>My architecture principles</h1>
+<h1>Architecture principles teams can actually use</h1>
 <p class="pub">Published November 2026</p>
-  <p class="lede">Seven principles I use to guide architecture with teams. The wording comes from the agile architecture principles in SAFe; what they mean in practice, and how I apply them, is my own.</p>
+<p class="lede">Principles on their own are slogans. What made ours useful was linking each one to the design patterns that implement it and to the outcomes it buys. Then a team can see why a rule exists and what it gets them.</p>
+<p>We defined these together: architects, engineers and engineering leaders, in the same "engineering together" way we made most decisions. They fitted a multi-tenant SaaS integration platform on AWS, with large data flows and many independent teams. Another organisation should weigh them differently, and I would too.</p>
 
-  <p class="note">Source: the seven Lean-Agile architecture principles in Dean Leffingwell's <em>SAFe Reference Guide</em> (Scaled Agile Framework). I added "they own it" to the fifth. Examples are from my own work and are linked where a case study exists.</p>
+<h2>Principle, pattern, outcome</h2>
+<figure>
+<div style="overflow-x:auto"><svg viewBox="0 0 760 640" role="img" aria-label="Map from architecture principles to design patterns to outcomes" style="min-width:680px">
+<g fill="none" stroke-width="2.2" opacity=".55">
+<path stroke="#4e79a7" d="M200 54 C245.0 54 245.0 37 290 37"/>
+<path stroke="#4e79a7" d="M200 54 C245.0 54 245.0 71 290 71"/>
+<path stroke="#4e79a7" d="M200 54 C245.0 54 245.0 105 290 105"/>
+<path stroke="#e15759" d="M200 122 C245.0 122 245.0 139 290 139"/>
+<path stroke="#e15759" d="M200 122 C245.0 122 245.0 172 290 172"/>
+<path stroke="#e15759" d="M200 122 C245.0 122 245.0 206 290 206"/>
+<path stroke="#e15759" d="M200 122 C245.0 122 245.0 240 290 240"/>
+<path stroke="#e15759" d="M200 122 C245.0 122 245.0 274 290 274"/>
+<path stroke="#f28e2b" d="M200 189 C245.0 189 245.0 308 290 308"/>
+<path stroke="#f28e2b" d="M200 189 C245.0 189 245.0 342 290 342"/>
+<path stroke="#f28e2b" d="M200 189 C245.0 189 245.0 71 290 71"/>
+<path stroke="#76b7b2" d="M200 257 C245.0 257 245.0 376 290 376"/>
+<path stroke="#76b7b2" d="M200 257 C245.0 257 245.0 410 290 410"/>
+<path stroke="#59a14f" d="M200 325 C245.0 325 245.0 105 290 105"/>
+<path stroke="#59a14f" d="M200 325 C245.0 325 245.0 444 290 444"/>
+<path stroke="#b07aa1" d="M200 393 C245.0 393 245.0 478 290 478"/>
+<path stroke="#9c755f" d="M200 461 C245.0 461 245.0 511 290 511"/>
+<path stroke="#9c755f" d="M200 461 C245.0 461 245.0 545 290 545"/>
+<path stroke="#edc948" d="M200 528 C245.0 528 245.0 579 290 579"/>
+<path stroke="#7f7f7f" d="M200 596 C245.0 596 245.0 613 290 613"/>
+<path stroke="var(--muted)" d="M470 37 C515.0 37 515.0 45 560 45"/>
+<path stroke="var(--muted)" d="M470 37 C515.0 37 515.0 96 560 96"/>
+<path stroke="var(--muted)" d="M470 71 C515.0 71 515.0 147 560 147"/>
+<path stroke="var(--muted)" d="M470 71 C515.0 71 515.0 249 560 249"/>
+<path stroke="var(--muted)" d="M470 105 C515.0 105 515.0 45 560 45"/>
+<path stroke="var(--muted)" d="M470 105 C515.0 105 515.0 350 560 350"/>
+<path stroke="var(--muted)" d="M470 139 C515.0 139 515.0 147 560 147"/>
+<path stroke="var(--muted)" d="M470 172 C515.0 172 515.0 147 560 147"/>
+<path stroke="var(--muted)" d="M470 206 C515.0 206 515.0 249 560 249"/>
+<path stroke="var(--muted)" d="M470 206 C515.0 206 515.0 147 560 147"/>
+<path stroke="var(--muted)" d="M470 240 C515.0 240 515.0 198 560 198"/>
+<path stroke="var(--muted)" d="M470 274 C515.0 274 515.0 198 560 198"/>
+<path stroke="var(--muted)" d="M470 274 C515.0 274 515.0 605 560 605"/>
+<path stroke="var(--muted)" d="M470 308 C515.0 308 515.0 300 560 300"/>
+<path stroke="var(--muted)" d="M470 308 C515.0 308 515.0 249 560 249"/>
+<path stroke="var(--muted)" d="M470 342 C515.0 342 515.0 249 560 249"/>
+<path stroke="var(--muted)" d="M470 342 C515.0 342 515.0 300 560 300"/>
+<path stroke="var(--muted)" d="M470 376 C515.0 376 515.0 350 560 350"/>
+<path stroke="var(--muted)" d="M470 376 C515.0 376 515.0 401 560 401"/>
+<path stroke="var(--muted)" d="M470 410 C515.0 410 515.0 249 560 249"/>
+<path stroke="var(--muted)" d="M470 410 C515.0 410 515.0 401 560 401"/>
+<path stroke="var(--muted)" d="M470 444 C515.0 444 515.0 452 560 452"/>
+<path stroke="var(--muted)" d="M470 444 C515.0 444 515.0 350 560 350"/>
+<path stroke="var(--muted)" d="M470 478 C515.0 478 515.0 503 560 503"/>
+<path stroke="var(--muted)" d="M470 478 C515.0 478 515.0 198 560 198"/>
+<path stroke="var(--muted)" d="M470 511 C515.0 511 515.0 401 560 401"/>
+<path stroke="var(--muted)" d="M470 511 C515.0 511 515.0 452 560 452"/>
+<path stroke="var(--muted)" d="M470 545 C515.0 545 515.0 452 560 452"/>
+<path stroke="var(--muted)" d="M470 545 C515.0 545 515.0 401 560 401"/>
+<path stroke="var(--muted)" d="M470 579 C515.0 579 515.0 554 560 554"/>
+<path stroke="var(--muted)" d="M470 613 C515.0 613 515.0 605 560 605"/>
+</g>
+<rect x="196" y="42" width="4" height="24" fill="#4e79a7"/><text x="190" y="58" text-anchor="end" style="font-size:11.5px">1 · Scale automatically</text>
+<rect x="196" y="110" width="4" height="24" fill="#e15759"/><text x="190" y="126" text-anchor="end" style="font-size:11.5px">2 · Everything fails</text>
+<rect x="196" y="177" width="4" height="24" fill="#f28e2b"/><text x="190" y="193" text-anchor="end" style="font-size:11.5px">3 · Predictable performance</text>
+<rect x="196" y="245" width="4" height="24" fill="#76b7b2"/><text x="190" y="261" text-anchor="end" style="font-size:11.5px">4 · Domain boundaries</text>
+<rect x="196" y="313" width="4" height="24" fill="#59a14f"/><text x="190" y="329" text-anchor="end" style="font-size:11.5px">5 · Loose coupling, one owner</text>
+<rect x="196" y="381" width="4" height="24" fill="#b07aa1"/><text x="190" y="397" text-anchor="end" style="font-size:11.5px">6 · Managed services</text>
+<rect x="196" y="449" width="4" height="24" fill="#9c755f"/><text x="190" y="465" text-anchor="end" style="font-size:11.5px">7 · Isolate custom logic</text>
+<rect x="196" y="516" width="4" height="24" fill="#edc948"/><text x="190" y="532" text-anchor="end" style="font-size:11.5px">8 · Data as a product</text>
+<rect x="196" y="584" width="4" height="24" fill="#7f7f7f"/><text x="190" y="600" text-anchor="end" style="font-size:11.5px">9 · Decide with data</text>
+<text x="380.0" y="41" text-anchor="middle" style="font-size:11.5px">Auto-scaling</text>
+<text x="380.0" y="75" text-anchor="middle" style="font-size:11.5px">Queue to buffer demand</text>
+<text x="380.0" y="109" text-anchor="middle" style="font-size:11.5px">Event-driven flow</text>
+<text x="380.0" y="143" text-anchor="middle" style="font-size:11.5px">Idempotency</text>
+<text x="380.0" y="176" text-anchor="middle" style="font-size:11.5px">Circuit breaker</text>
+<text x="380.0" y="210" text-anchor="middle" style="font-size:11.5px">Tenant isolation</text>
+<text x="380.0" y="244" text-anchor="middle" style="font-size:11.5px">Multi-AZ</text>
+<text x="380.0" y="278" text-anchor="middle" style="font-size:11.5px">Monitoring and alerting</text>
+<text x="380.0" y="312" text-anchor="middle" style="font-size:11.5px">Delta detection and hashing</text>
+<text x="380.0" y="346" text-anchor="middle" style="font-size:11.5px">Caching</text>
+<text x="380.0" y="380" text-anchor="middle" style="font-size:11.5px">Bounded contexts</text>
+<text x="380.0" y="414" text-anchor="middle" style="font-size:11.5px">CQRS</text>
+<text x="380.0" y="448" text-anchor="middle" style="font-size:11.5px">Consumer-driven contracts</text>
+<text x="380.0" y="482" text-anchor="middle" style="font-size:11.5px">Managed compute and data</text>
+<text x="380.0" y="515" text-anchor="middle" style="font-size:11.5px">Anti-corruption layer</text>
+<text x="380.0" y="549" text-anchor="middle" style="font-size:11.5px">Ports and adapters</text>
+<text x="380.0" y="583" text-anchor="middle" style="font-size:11.5px">Data contracts</text>
+<text x="380.0" y="617" text-anchor="middle" style="font-size:11.5px">Metrics and tracing</text>
+<rect x="560" y="35" width="4" height="20" fill="var(--accent)"/><text x="570" y="49" style="font-size:12px;font-weight:600">Scalability</text>
+<rect x="560" y="86" width="4" height="20" fill="var(--accent)"/><text x="570" y="100" style="font-size:12px;font-weight:600">Elasticity</text>
+<rect x="560" y="137" width="4" height="20" fill="var(--accent)"/><text x="570" y="151" style="font-size:12px;font-weight:600">Resilience</text>
+<rect x="560" y="188" width="4" height="20" fill="var(--accent)"/><text x="570" y="202" style="font-size:12px;font-weight:600">Availability</text>
+<rect x="560" y="239" width="4" height="20" fill="var(--accent)"/><text x="570" y="253" style="font-size:12px;font-weight:600">Performance</text>
+<rect x="560" y="290" width="4" height="20" fill="var(--accent)"/><text x="570" y="304" style="font-size:12px;font-weight:600">Efficiency</text>
+<rect x="560" y="340" width="4" height="20" fill="var(--accent)"/><text x="570" y="354" style="font-size:12px;font-weight:600">Agility</text>
+<rect x="560" y="391" width="4" height="20" fill="var(--accent)"/><text x="570" y="405" style="font-size:12px;font-weight:600">Maintainability</text>
+<rect x="560" y="442" width="4" height="20" fill="var(--accent)"/><text x="570" y="456" style="font-size:12px;font-weight:600">Testability</text>
+<rect x="560" y="493" width="4" height="20" fill="var(--accent)"/><text x="570" y="507" style="font-size:12px;font-weight:600">Less to operate</text>
+<rect x="560" y="544" width="4" height="20" fill="var(--accent)"/><text x="570" y="558" style="font-size:12px;font-weight:600">Data you can use</text>
+<rect x="560" y="595" width="4" height="20" fill="var(--accent)"/><text x="570" y="609" style="font-size:12px;font-weight:600">Observability</text>
+<text x="190" y="12" text-anchor="end" class="m">PRINCIPLE</text><text x="380.0" y="12" text-anchor="middle" class="m">PATTERN</text><text x="570" y="12" class="m">OUTCOME</text>
+</svg></div>
+<figcaption>A simplified version of the map we used. Left: the principle. Middle: patterns that put it into practice. Right: the quality outcome it serves. Scroll sideways on a phone.</figcaption>
+</figure>
+<p>The outcomes fall into three groups: for engineers (maintainability, testability, observability, less to operate), for customers (resilience, availability, performance), and for growth (scalability, elasticity, agility, data you can use).</p>
 
-  <h2>1. Design emerges; architecture is a collaboration</h2>
-  <p>Good architecture is not handed down from one person. It comes from teams, architects, product and the business shaping a solution together, and it keeps evolving.</p>
-  <ul>
-    <li>Decisions are written down as architecture, technical and team decision records, so everyone can see what was decided and why (<a href="/decisions/index.html">examples</a>).</li>
-    <li>Regular "engineering together" forums where teams pitch architecture ideas and architects bring theirs (<a href="/writing/engineering-culture.html">engineering culture</a>).</li>
-  </ul>
+<h2>The nine principles</h2>
+<h3>1. Services scale in and out automatically</h3>
+<p>Design for horizontal, automatic scaling from day one. Adding it later costs more than building it in, and auto-scaling also replaces unhealthy nodes, so it buys resilience too.</p>
+<p class="note"><strong>Patterns:</strong> Auto-scaling, a queue to buffer demand, event-driven flow. <strong>The price:</strong> More moving parts to monitor; scaling triggers need good data.</p>
+<h3>2. Everything will fail; limit the damage</h3>
+<p>Even good designs fail. Accepting that up front means asking where it will fail and how small we can keep the blast radius.</p>
+<p class="note"><strong>Patterns:</strong> Idempotency, circuit breakers, tenant isolation, multiple availability zones, monitoring and alerting. <strong>The price:</strong> More design work up front. In practice: <a href="/decisions/005-persist-before-queue-with-dead-letter.html">ADR-005</a>, save every order before queueing it.</p>
+<h3>3. Manage workload for predictable performance</h3>
+<p>Spikes make performance unpredictable. Break work into small units, buffer the peaks, and detect and drop unchanged data as early as possible.</p>
+<p class="note"><strong>Patterns:</strong> Delta detection and hashing, caching, a queue to decouple demand from the unit of work. <strong>The price:</strong> Extra state to keep (hashes, caches). In practice: <a href="/decisions/002-send-only-changed-products.html">ADR-002</a>, send only products that changed.</p>
+<h3>4. Service boundaries follow business domains</h3>
+<p>Teams are organised by domain, and services follow the same lines. A feature should need a change in one place, by one team.</p>
+<p class="note"><strong>Patterns:</strong> Bounded contexts, CQRS where reads and writes differ a lot. <strong>The price:</strong> Getting the boundaries right takes time, and wrong ones are expensive to move.</p>
+<h3>5. Loosely coupled, owned by one team</h3>
+<p>Services talk through clear interfaces and never expose their internals. Each service has one owning team. We accept some duplication for autonomy.</p>
+<p class="note"><strong>Patterns:</strong> Event-driven flow, consumer-driven contracts. <strong>The price:</strong> Some repeated code, and collective running costs can be higher.</p>
+<h3>6. Prefer managed cloud services</h3>
+<p>Our time is better spent on what customers pay for than on running commodity software.</p>
+<p class="note"><strong>Patterns:</strong> Managed compute, databases, messaging and storage. <strong>The price:</strong> Higher unit prices, and a conscious lock-in to one cloud provider. We accepted both for a much lower operating burden.</p>
+<h3>7. Isolate custom logic behind boundaries</h3>
+<p>Customer-specific logic lives behind its own service boundary, not in inheritance or shared libraries, so the standard flow stays clean.</p>
+<p class="note"><strong>Patterns:</strong> Anti-corruption layers, ports and adapters (hexagonal architecture). <strong>The price:</strong> More services and interfaces to maintain.</p>
+<h3>8. Treat data as a product</h3>
+<p>Domain teams own and publish their data for other teams, with clear quality and documentation, like any product.</p>
+<p class="note"><strong>Patterns:</strong> Data contracts, data catalogues and governance. <strong>The price:</strong> Real effort per team; it only pays off once several consumers exist.</p>
+<h3>9. Decide with data</h3>
+<p>Instrument services so teams can see load, behaviour, reliability and cost, and decide from evidence.</p>
+<p class="note"><strong>Patterns:</strong> Operational metrics, distributed tracing, log aggregation. <strong>The price:</strong> Instrumentation is work that never shows up as a feature.</p>
 
-  <h2>2. The bigger the system, the longer the runway</h2>
-  <p>A large system needs some foundations in place before teams can move fast on features. The runway is what lets every team go faster later.</p>
-  <ul>
-    <li>A golden path, built with the platform team on Kubernetes: a new service could reach production within a day, and teams could focus on business logic.</li>
-    <li>Security and audit as part of the foundation, not added later: penetration tests every six months, and a delivery process designed for an ISO/IEC 27001 audit.</li>
-  </ul>
+<h2>How teams used them</h2>
+<ul>
+<li>Every technical design document and <a href="/decisions/">decision record</a> was drafted and reviewed against the principles. A reviewer could point to a principle instead of to a person.</li>
+<li>The map made trade-offs discussable: if a design skipped a pattern, the team could see which outcome it was giving up, and say so on purpose.</li>
+<li>Principles need a paved road. A golden path, built with the platform team on Kubernetes, let a new service reach production within a day, with the principles already built in.</li>
+<li>The principles were a default, not a law. A team could depart from one with a written reason, as we did with a <a href="/architecture/modular-monolith.html">modular monolith</a> where microservices would have been the habit.</li>
+</ul>
 
-  <h2>3. Build the simplest architecture that can possibly work</h2>
-  <p>Deliver what is needed for reliable operation and room to grow, and nothing more. Simple systems are faster to build and easier to run.</p>
-  <ul>
-    <li>A fulfilment integration built as one well-structured service instead of microservices (<a href="/architecture/modular-monolith.html">modular monolith on purpose</a>).</li>
-    <li>Serverless only for spiky work (<a href="/decisions/003-serverless-only-for-spiky-work.html">ADR-003</a>), and a managed queue rather than an event log we would have had to run (<a href="/decisions/005-persist-before-queue-with-dead-letter.html">ADR-005</a>).</li>
-  </ul>
-
-  <h2>4. When in doubt, code or model it out</h2>
-  <p>When a question can't be settled in a meeting, a small prototype or model settles it faster than more discussion, and with less risk than committing early.</p>
-  <ul>
-    <li>Technical spikes and prototypes for risky or unclear areas before large-scale work starts.</li>
-    <li>I build prototypes myself where it helps: I learned Python to prototype alongside teams that used it.</li>
-  </ul>
-
-  <h2>5. They build it, they test it, they own it</h2>
-  <p>The team that builds a service also tests it, runs it and fixes it. Ownership is what makes systems reliable.</p>
-  <ul>
-    <li>"You build it, you run it, you own it", including reliability. The whole team opted into 24/7 on-call (voluntary and paid).</li>
-    <li>Post-mortems and learning reviews, also for minor incidents. The new platform had one major incident in my time there.</li>
-  </ul>
-
-  <h2>6. There is no monopoly on innovation</h2>
-  <p>Good ideas come from anywhere: engineers, product, operations. Architecture should give them a way in.</p>
-  <ul>
-    <li>The engineering forums are open to every team, not only architects.</li>
-    <li>Team health checks show where teams feel blocked, which is often where the next improvement is.</li>
-  </ul>
-
-  <h2>7. Implement architectural flow</h2>
-  <p>Architecture work is planned, prioritised and measured like feature work, so it doesn't get lost behind features or happen in secret.</p>
-  <ul>
-    <li>Architecture changes are tied to business outcomes the board understands, for example cost per connection from about $45 to about $3, and deployments from months to under a week (<a href="/architecture/product-distribution.html">product distribution</a>, <a href="/writing/board-and-budget.html">board and budget</a>).</li>
-    <li>Change happens step by step, never as a big bang (<a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>).</li>
-  </ul>
-
-  <h2>What I've learned</h2>
-  <ul>
-    <li>Principles only matter when they change a decision. If a principle never changes what a team does, it is decoration.</li>
-    <li>Writing them down and sharing them early saves arguments later: teams can point to the principle instead of to a person.</li>
-  </ul>
+<h2>What I'd change for another organisation</h2>
+<ul>
+<li>A small company with one or two teams doesn't need principles 4, 5 and 8 yet. Keep it simple until the team count makes coupling hurt.</li>
+<li>A regulated or multi-cloud company might not accept the cloud lock-in in principle 6. That is a business decision, not a technical one.</li>
+<li>Principles only matter when they change a decision. If one never changes what a team does, it is decoration, and it should go.</li>
+</ul>
 
 <nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/architecture/product-distribution.html"><span>Next</span>Taking product distribution out of a monolith</a></nav>
 </main>
