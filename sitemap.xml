@@ -28,5 +28,4 @@
   <url><loc>https://sujaykher.de/decisions/003-serverless-only-for-spiky-work.html</loc></url>
   <url><loc>https://sujaykher.de/decisions/004-modular-monolith-for-fulfilment-integration.html</loc></url>
   <url><loc>https://sujaykher.de/decisions/005-persist-before-queue-with-dead-letter.html</loc></url>
-  <url><loc>https://sujaykher.de/decisions/006-managed-queue-over-event-log.html</loc></url>
 </urlset>

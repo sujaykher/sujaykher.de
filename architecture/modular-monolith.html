@@ -127,7 +127,7 @@
     <li><strong>Containers, not functions.</strong> Orders and stock flow around the clock, so auto-scaling containers on Kubernetes fit better than serverless. This was the lesson from our earlier pipeline. (<a href="/decisions/003-serverless-only-for-spiky-work.html">ADR-003</a>)</li>
     <li><strong>Store first, then queue.</strong> The API writes every order to a managed PostgreSQL database and only then puts it on a queue. If the queue or the partner fails, the order is still safe. (<a href="/decisions/005-persist-before-queue-with-dead-letter.html">ADR-005</a>)</li>
     <li><strong>Bounded retries, then a dead-letter queue.</strong> Workers retry up to 5 times. After that the order goes to a dead-letter queue, visible to the team instead of silently lost.</li>
-    <li><strong>A simple queue, not an event log.</strong> Each order has exactly one consumer and needs retries, so a managed queue was enough. (<a href="/decisions/006-managed-queue-over-event-log.html">ADR-006</a>)</li>
+    <li><strong>A simple queue, not an event log.</strong> Each order has exactly one consumer and needs retries, so a managed queue was enough. (<a href="/decisions/005-persist-before-queue-with-dead-letter.html">ADR-005</a>)</li>
     <li><strong>GitOps releases.</strong> Tag the code, build an image with the same version, update the version in the deployment config, deploy.</li>
   </ul>
   <p>Stack: Python/Django, React, Kubernetes, AWS (managed PostgreSQL, SQS), GitOps with Argo CD, OpenSearch for logs, Grafana for alerting, Sentry for errors.</p>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision records – Sujay Kher</title>
-<meta name="description" content="Decision records">
+<meta name="description" content="Engineering decision records">
 <link rel="canonical" href="https://sujaykher.de/decisions/">
 <meta property="og:title" content="Decision records – Sujay Kher">
-<meta property="og:description" content="Decision records">
+<meta property="og:description" content="Engineering decision records">
 <meta property="og:url" content="https://sujaykher.de/decisions/">
 <meta property="og:type" content="website">
 <style>
@@ -45,7 +45,7 @@
   th { color:var(--muted); font-weight:600; }
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 
-main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em}</style>
+main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em} pre{overflow-x:auto;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px} .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 20px;overflow-x:auto} .diagram svg{max-width:100%;height:auto}</style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -56,63 +56,69 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <main>
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Decision records</p>
 <h1>Decision records</h1>
-<p>Sample decision records from platforms I led. I have used decision records with my teams for more than ten years. These samples were <strong>written after the fact for this portfolio</strong>, anonymised, and kept at decision level: company names, internal system names and confidential details are left out.</p>
+<p>Sample decision records from platforms I led, and the templates I use with teams. I have used decision records with my teams for more than ten years.</p>
+<h2 id="about-these-records">About these records</h2>
+<p>These samples were <strong>written after the fact for this portfolio and anonymised</strong>. They stay at decision level: no company, client or internal system names, and no confidential details. Numbers are rounded down.</p>
+<p>Names used instead:</p>
 <ul>
-<li><strong>Integrator</strong> = a B2B commerce platform that connects brands to online marketplaces.</li>
-<li><strong>Brand</strong> = a merchant whose products the integrator distributes.</li>
-<li><strong>Marketplace</strong> = an online sales channel (some with many sub-channels).</li>
+<li><strong>Integrator:</strong> a B2B commerce platform that connects brands to online marketplaces.</li>
+<li><strong>Brand:</strong> a merchant whose products the integrator distributes.</li>
+<li><strong>Marketplace:</strong> an online sales channel, some with many sub-channels.</li>
 </ul>
+<h2 id="read-one-in-two-minutes">Read one in two minutes</h2>
+<p>Every record has the same shape: <strong>Context → Decision drivers → Options weighed against those drivers → Decision → Consequences (good and bad) → Revisit when.</strong> Start with the drivers and the &quot;Bad:&quot; lines. That is where the judgement is.</p>
+<h2 id="index">Index</h2>
 <table>
 <thead>
 <tr>
 <th>#</th>
 <th>Decision</th>
-<th>Setting</th>
+<th>Area</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><a href="001-event-driven-product-distribution.html">001</a></td>
 <td>Distribute product data through an event-driven pipeline outside the monolith</td>
-<td>Integrator</td>
+<td>Architecture</td>
+<td>Accepted, partly superseded by 003</td>
 </tr>
 <tr>
 <td><a href="002-send-only-changed-products.html">002</a></td>
 <td>Detect changes by hash and send only changed products</td>
-<td>Integrator</td>
+<td>Architecture</td>
+<td>Accepted</td>
 </tr>
 <tr>
 <td><a href="003-serverless-only-for-spiky-work.html">003</a></td>
 <td>Use serverless only for spiky work; run steady workloads on containers</td>
-<td>Integrator (lesson, applied later)</td>
+<td>Platform</td>
+<td>Accepted, partly supersedes 001</td>
 </tr>
 <tr>
 <td><a href="004-modular-monolith-for-fulfilment-integration.html">004</a></td>
 <td>Build the fulfilment integration as a modular monolith</td>
-<td>Integrator</td>
+<td>Architecture</td>
+<td>Accepted</td>
 </tr>
 <tr>
 <td><a href="005-persist-before-queue-with-dead-letter.html">005</a></td>
-<td>Persist every order before queueing; bounded retries, then a dead-letter queue</td>
-<td>Integrator</td>
-</tr>
-<tr>
-<td><a href="006-managed-queue-over-event-log.html">006</a></td>
-<td>Use a managed queue, not an event log, for point-to-point order processing</td>
-<td>Integrator</td>
+<td>Persist every order before queueing; bounded retries, then a dead-letter queue, on a managed queue</td>
+<td>Architecture</td>
+<td>Accepted</td>
 </tr>
 </tbody></table>
-<h2>Templates</h2>
+<p><strong>How they connect:</strong> 001 and 002 built the distribution pipeline. 003 is the lesson from running it, and it changed how 004 and 005 were built for the next integration.</p>
+<h2 id="templates">Templates</h2>
 <ul>
-<li><a href="templates/adr.html">Architecture decision record (ADR)</a></li>
-<li><a href="templates/tdr.html">Technical decision record (TDR)</a></li>
-<li><a href="templates/team-decision.html">Team decision record</a></li>
+<li><a href="templates/adr.html">Architecture decision record (ADR)</a>: decisions that change the architecture or are expensive to undo.</li>
+<li><a href="templates/tdr.html">Technical decision record (TDR)</a>: choices inside one team or service.</li>
+<li><a href="templates/team-decision.html">Team decision record</a>: agreements about how a team works.</li>
 </ul>
-<h2>How I use them</h2>
-<ul>
-<li>Anyone can write one. Architects and teams pitch ideas in an open &quot;engineering together&quot; forum, and the best argument wins, not the most senior person.</li>
-<li>When people disagree, I ask for the options and trade-offs in writing. When we still don&#39;t know, we test before we decide.</li>
-<li>Records are short, live next to the code, and are never edited after acceptance. A changed decision gets a new record that supersedes the old one.</li>
-</ul>
+<h2 id="how-i-run-decisions">How I run decisions</h2>
+<p>See <a href="process.html">How I run decisions</a>: who writes records, how disagreement is settled, and how decisions change.</p>
+<h2 id="license">License</h2>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reuse it with credit.</p>
 </main>
 <footer class="site"><div class="bar">
   <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>

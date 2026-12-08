@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADR-NNN: <decision in one line> – Sujay Kher</title>
-<meta name="description" content="ADR-NNN: ">
+<meta name="description" content="<decision in one line>">
 <link rel="canonical" href="https://sujaykher.de/decisions/templates/adr.html">
 <meta property="og:title" content="ADR-NNN: <decision in one line> – Sujay Kher">
-<meta property="og:description" content="ADR-NNN: ">
+<meta property="og:description" content="<decision in one line>">
 <meta property="og:url" content="https://sujaykher.de/decisions/templates/adr.html">
 <meta property="og:type" content="website">
 <style>
@@ -45,7 +45,7 @@
   th { color:var(--muted); font-weight:600; }
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 
-main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em}</style>
+main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em} pre{overflow-x:auto;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px} .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 20px;overflow-x:auto} .diagram svg{max-width:100%;height:auto}</style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -57,27 +57,53 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> <a href="/decisions/">Decision records</a> <span>›</span> Templates</p>
 <h1>ADR-NNN: <decision in one line></h1>
 <ul>
-<li><strong>Status:</strong> Proposed | Accepted | Superseded by ADR-NNN</li>
 <li><strong>Deciders:</strong> <names or roles></li>
 <li><strong>Date:</strong> <YYYY-MM-DD></li>
 </ul>
-<h2>Context</h2>
-<p>What problem are we solving? What forces apply (load, cost, team skills, deadlines, compliance)?</p>
-<h2>Options considered</h2>
-<ol>
-<li><option> – pros / cons</li>
-<li><option> – pros / cons</li>
-<li>Do nothing – pros / cons</li>
-</ol>
-<h2>Decision</h2>
+<h2 id="context">Context</h2>
+<p>What problem are we solving, and what forces apply (load, cost, team skills, deadlines, compliance)?</p>
+<h2 id="decision-drivers">Decision drivers</h2>
+<ul>
+<li><driver>: <why it matters here></li>
+</ul>
+<h2 id="options-considered">Options considered</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>&lt;driver 1&gt;</th>
+<th>&lt;driver 2&gt;</th>
+<th>&lt;driver 3&gt;</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. <option></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2. <option></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3. Do nothing</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="decision">Decision</h2>
 <p>We will &lt;...&gt;, because &lt;...&gt;.</p>
-<h2>Consequences</h2>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Good: &lt;...&gt;</li>
 <li>Bad / accepted risk: &lt;...&gt;</li>
 <li>What we will measure to know if this was right: &lt;...&gt;</li>
 </ul>
-<h2>Revisit when</h2>
+<h2 id="revisit-when">Revisit when</h2>
 <the condition that should make us look at this again>
 
 </main>
