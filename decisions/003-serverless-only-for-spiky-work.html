@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADR-003: Use serverless only for spiky work; run steady workloads on containers – Sujay Kher</title>
-<meta name="description" content="ADR-003: Use serverless only for spiky work; run steady workloads on containers">
+<meta name="description" content="Use serverless only for spiky work; run steady workloads on containers">
 <link rel="canonical" href="https://sujaykher.de/decisions/003-serverless-only-for-spiky-work.html">
 <meta property="og:title" content="ADR-003: Use serverless only for spiky work; run steady workloads on containers – Sujay Kher">
-<meta property="og:description" content="ADR-003: Use serverless only for spiky work; run steady workloads on containers">
+<meta property="og:description" content="Use serverless only for spiky work; run steady workloads on containers">
 <meta property="og:url" content="https://sujaykher.de/decisions/003-serverless-only-for-spiky-work.html">
 <meta property="og:type" content="website">
 <style>
@@ -45,7 +45,7 @@
   th { color:var(--muted); font-weight:600; }
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 
-main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em}</style>
+main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em} pre{overflow-x:auto;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px} .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 20px;overflow-x:auto} .diagram svg{max-width:100%;height:auto}</style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -56,35 +56,51 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <main>
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> <a href="/decisions/">Decision records</a></p>
 <h1>ADR-003: Use serverless only for spiky work; run steady workloads on containers</h1>
-<ul>
-<li><strong>Status:</strong> Accepted (lesson from ADR-001, applied in ADR-004)</li>
-<li><strong>Setting:</strong> Integrator.</li>
-</ul>
 <blockquote>
-<p>Written after the fact for this portfolio and anonymised. Numbers are rounded down.</p>
+<p>Written after the fact and anonymised. See the <a href="index.html#about-these-records">notes on these records</a>.</p>
 </blockquote>
-<h2>Context</h2>
-<p>In the distribution pipeline (ADR-001) we ran the 24/7 parts (API, sending) on containers and the processing steps as a chain of serverless functions, because we expected product changes to come in bursts. It worked, mainly because only changed products were processed (ADR-002). But chained functions were harder to trace, and they get costly when the load is steady.</p>
-<h2>How we decided</h2>
+<h2 id="context">Context</h2>
+<p>In the distribution pipeline (ADR-001) the processing steps ran as a chain of serverless functions, because we expected product changes to come in bursts. It worked, mainly because only changed products were processed (ADR-002). But chained functions were harder to trace, and serverless gets costly when the load is steady.</p>
+<p>This record replaces the compute choice in ADR-001. The rest of ADR-001 still stands.</p>
+<h2 id="how-we-decided">How we decided</h2>
 <ul>
 <li><strong>Make cost visible first.</strong> We ran cloud cost retrospectives with the team, so everyone saw what each part of the system cost.</li>
 <li><strong>Let the team decide by value.</strong> The team chose what was worth changing and what was fine to just watch.</li>
 <li><strong>Learn from what we built.</strong> We looked back at the first design honestly, wrote the lesson down, and applied it to the next design (ADR-004).</li>
 </ul>
-<h2>Decision</h2>
+<h2 id="decision-drivers">Decision drivers</h2>
 <ul>
-<li>Serverless functions for spiky, on-demand work.</li>
-<li>Containers with auto-scaling for steady or 24/7 work.</li>
-<li>Every new design states its expected load profile, so this choice is explicit.</li>
+<li><strong>Load profile:</strong> spiky and on-demand vs steady or 24/7.</li>
+<li><strong>Cost at that load profile.</strong></li>
+<li><strong>Traceability</strong> of a request across steps.</li>
+<li><strong>Time to production</strong> for a new service.</li>
 </ul>
-<h2>Consequences</h2>
+<h2 id="decision">Decision</h2>
+<table>
+<thead>
+<tr>
+<th>Load profile</th>
+<th>Run it on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spiky, on-demand</td>
+<td>Serverless functions</td>
+</tr>
+<tr>
+<td>Steady or 24/7</td>
+<td>Containers with auto-scaling</td>
+</tr>
+</tbody></table>
+<p>Every new design states its expected load profile, so this choice is explicit and reviewable.</p>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Good: fewer surprises in cost and tracing.</li>
 <li>Good: cost became a team metric, not a finance surprise.</li>
-<li>Bad: containers need a platform to run on. We had a Kubernetes golden path with the platform team, so a new service could reach production within a day.</li>
+<li>Bad: containers need a platform to run on. We had a golden path on Kubernetes with the platform team, so a new service could reach production within a day.</li>
 </ul>
-<h2>Revisit when</h2>
-<p>The platform or pricing model changes enough to shift the break-even point.</p>
+<h2 id="revisit-when">Revisit when</h2>
+<p>The platform or the pricing model changes enough to move the break-even point.</p>
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="002-send-only-changed-products.html"><span>Previous</span>ADR-002</a><a class="next" href="004-modular-monolith-for-fulfilment-integration.html"><span>Next</span>ADR-004</a></nav>
 </main>
 <footer class="site"><div class="bar">

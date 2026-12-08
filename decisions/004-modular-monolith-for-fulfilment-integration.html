@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADR-004: Build the fulfilment integration as a modular monolith – Sujay Kher</title>
-<meta name="description" content="ADR-004: Build the fulfilment integration as a modular monolith">
+<meta name="description" content="Build the fulfilment integration as a modular monolith">
 <link rel="canonical" href="https://sujaykher.de/decisions/004-modular-monolith-for-fulfilment-integration.html">
 <meta property="og:title" content="ADR-004: Build the fulfilment integration as a modular monolith – Sujay Kher">
-<meta property="og:description" content="ADR-004: Build the fulfilment integration as a modular monolith">
+<meta property="og:description" content="Build the fulfilment integration as a modular monolith">
 <meta property="og:url" content="https://sujaykher.de/decisions/004-modular-monolith-for-fulfilment-integration.html">
 <meta property="og:type" content="website">
 <style>
@@ -45,7 +45,7 @@
   th { color:var(--muted); font-weight:600; }
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 
-main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em}</style>
+main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-left:3px solid var(--line);color:var(--muted)} code{font-size:.92em} pre{overflow-x:auto;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px} .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0 20px;overflow-x:auto} .diagram svg{max-width:100%;height:auto}</style>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -56,33 +56,75 @@ main h1{font-size:1.7rem} blockquote{margin:0 0 16px;padding:8px 14px;border-lef
 <main>
 <p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> <a href="/decisions/">Decision records</a></p>
 <h1>ADR-004: Build the fulfilment integration as a modular monolith</h1>
-<ul>
-<li><strong>Status:</strong> Accepted</li>
-<li><strong>Setting:</strong> Integrator. A new integration that lets brands use a marketplace partner&#39;s fulfilment network: orders go out, order status and stock come back. One team of about 7 developers (internal plus external).</li>
-</ul>
 <blockquote>
-<p>Written after the fact for this portfolio and anonymised. Numbers are rounded down.</p>
+<p>Written after the fact and anonymised. See the <a href="index.html#about-these-records">notes on these records</a>.</p>
 </blockquote>
-<h2>Context</h2>
+<h2 id="context">Context</h2>
+<p>A new integration lets brands use a marketplace partner&#39;s fulfilment network: orders go out, order status and stock come back. One team of about 7 developers, internal and external, would build and run it.</p>
 <p>The obvious default was &quot;another set of microservices&quot;. But this was one team and one domain, with orders and stock flowing around the clock.</p>
-<h2>How we decided</h2>
-<p>When someone proposes microservices, I ask three questions first: why, where exactly is the boundary, and what does it cost to run? For one team and one domain there was no good answer to the second and third question, so we chose the simpler option on purpose.</p>
-<h2>Options considered</h2>
-<ol>
-<li><strong>Microservices</strong>, one per step. Independent deployment, but many repositories, pipelines and network calls for one team to maintain.</li>
-<li><strong>Serverless pipeline</strong>, as in ADR-001. Rejected because the load is steady (ADR-003).</li>
-<li><strong>A modular monolith</strong>: one repository, clear modules, one deploy pipeline, running as an API plus auto-scaling workers on Kubernetes.</li>
-</ol>
-<h2>Decision</h2>
+<h2 id="how-we-decided">How we decided</h2>
+<p>When someone proposes microservices, I ask three questions first. For this integration the answers were:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Why? What problem do separate services solve?</td>
+<td>No clear one: one team, one domain, one release rhythm.</td>
+</tr>
+<tr>
+<td>Where exactly is the boundary?</td>
+<td>No boundary that a second team would own.</td>
+</tr>
+<tr>
+<td>What does it cost to run?</td>
+<td>Many repositories, pipelines and network calls for one team of about 7.</td>
+</tr>
+</tbody></table>
+<p>With no good answer to the second and third questions, we chose the simpler option on purpose.</p>
+<h2 id="options-considered">Options considered</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Fit for one team</th>
+<th>Load fit</th>
+<th>Operational cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Microservices, one per step</td>
+<td>Poor: many repos and pipelines</td>
+<td>Good</td>
+<td>High</td>
+</tr>
+<tr>
+<td>2. Serverless pipeline, as in ADR-001</td>
+<td>Medium</td>
+<td>Poor: load is steady (ADR-003)</td>
+<td>Medium, rises with steady load</td>
+</tr>
+<tr>
+<td>3. Modular monolith: one repository, clear modules, one pipeline; an API plus auto-scaling workers on Kubernetes</td>
+<td>Good</td>
+<td>Good</td>
+<td>Low</td>
+</tr>
+</tbody></table>
+<h2 id="decision">Decision</h2>
 <p>Option 3, in Python/Django with a React front end. Releases go through GitOps: tag, build an image with the same version, update the version in the deployment config, deploy.</p>
-<h2>Consequences</h2>
+<div class="diagram" role="img" aria-label="Diagram"><svg id="d2" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 695.203px; background-color: white;" viewBox="0 0 695.203125 164" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#d2{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#d2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#d2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#d2 .error-icon{fill:#552222;}#d2 .error-text{fill:#552222;stroke:#552222;}#d2 .edge-thickness-normal{stroke-width:1px;}#d2 .edge-thickness-thick{stroke-width:3.5px;}#d2 .edge-pattern-solid{stroke-dasharray:0;}#d2 .edge-thickness-invisible{stroke-width:0;fill:none;}#d2 .edge-pattern-dashed{stroke-dasharray:3;}#d2 .edge-pattern-dotted{stroke-dasharray:2;}#d2 .marker{fill:#666;stroke:#666;}#d2 .marker.cross{stroke:#666;}#d2 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#d2 p{margin:0;}#d2 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#000000;}#d2 .cluster-label text{fill:#333;}#d2 .cluster-label span{color:#333;}#d2 .cluster-label span p{background-color:transparent;}#d2 .label text,#d2 span{fill:#000000;color:#000000;}#d2 .node rect,#d2 .node circle,#d2 .node ellipse,#d2 .node polygon,#d2 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#d2 .rough-node .label text,#d2 .node .label text,#d2 .image-shape .label,#d2 .icon-shape .label{text-anchor:middle;}#d2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#d2 .rough-node .label,#d2 .node .label,#d2 .image-shape .label,#d2 .icon-shape .label{text-align:center;}#d2 .node.clickable{cursor:pointer;}#d2 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#d2 .arrowheadPath{fill:#333333;}#d2 .edgePaths .path{stroke:#666;stroke-width:1px;}#d2 .flowchart-link{stroke:#666;fill:none;}#d2 .edgeLabel{background-color:white;text-align:center;}#d2 .edgeLabel p{background-color:white;}#d2 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#d2 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#d2 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#d2 .cluster text{fill:#333;}#d2 .cluster span{color:#333;}#d2 .node .collapsed-indicator{fill:#707070;stroke:none;opacity:0.6;}#d2 .node .collapsed-separator{stroke:#707070;stroke-width:0.75px;}#d2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#d2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#d2 rect.text{fill:none;stroke-width:0;}#d2 .icon-shape,#d2 .image-shape{background-color:white;text-align:center;}#d2 .icon-shape p,#d2 .image-shape p{background-color:white;padding:2px;}#d2 .icon-shape .label rect,#d2 .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#d2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#d2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#d2 .node .neo-node{stroke:#999;}#d2 [data-look="neo"].node rect,#d2 [data-look="neo"].cluster rect,#d2 [data-look="neo"].node polygon{stroke:url(#d2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d2 [data-look="neo"].swimlane.cluster rect{filter:none;}#d2 [data-look="neo"].node path{stroke:url(#d2-gradient);stroke-width:1px;}#d2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d2 [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#d2 [data-look="neo"].node circle{stroke:url(#d2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d2 [data-look="neo"].node circle .state-start{fill:#000000;}#d2 [data-look="neo"].icon-shape .icon{fill:url(#d2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#d2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#d2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="my-svg_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="my-svg_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="my-svg_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"><g class="cluster" id="my-svg-App" data-look="classic"><rect style="" x="8" y="8" width="418.90625" height="148"/><g class="cluster-label" transform="translate(92.1875, 8)"><foreignObject width="250.53125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5;"><span class="nodeLabel"><p>One repository, one deploy pipeline</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M175.719,82L179.885,82C184.052,82,192.385,82,200.052,82C207.719,82,214.719,82,218.219,82L221.719,82" id="my-svg-L_API_W_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_API_W_0" data-points="W3sieCI6MTc1LjcxODc1LCJ5Ijo4Mn0seyJ4IjoyMDAuNzE4NzUsInkiOjgyfSx7IngiOjIyNS43MTg3NSwieSI6ODJ9XQ==" data-look="classic" marker-end="url(#d2_flowchart-v2-pointEnd)"/><path d="M405.906,82L409.406,82C412.906,82,419.906,82,427.573,82C435.24,82,443.573,82,451.24,82C458.906,82,465.906,82,469.406,82L472.906,82" id="my-svg-L_W_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_W_P_0" data-points="W3sieCI6NDAxLjkwNjI1LCJ5Ijo4Mn0seyJ4Ijo0MjYuOTA2MjUsInkiOjgyfSx7IngiOjQ1MS45MDYyNSwieSI6ODJ9LHsieCI6NDc2LjkwNjI1LCJ5Ijo4Mn1d" data-look="classic" marker-start="url(#d2_flowchart-v2-pointStart)" marker-end="url(#d2_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_API_W_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_W_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="my-svg-flowchart-API-0" data-look="classic" transform="translate(104.359375, 82)"><rect class="basic label-container" style="" x="-71.359375" y="-27" width="142.71875" height="54"/><g class="label" style="" transform="translate(-41.359375, -12)"><rect/><foreignObject width="82.71875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>API module</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-W-1" data-look="classic" transform="translate(313.8125, 82)"><rect class="basic label-container" style="" x="-88.09375" y="-39" width="176.1875" height="78"/><g class="label" style="" transform="translate(-58.09375, -24)"><rect/><foreignObject width="116.1875" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Worker modules<br />auto-scaling</p></span></div></foreignObject></g></g><g class="node default" id="my-svg-flowchart-P-5" data-look="classic" transform="translate(582.0546875, 82)"><rect class="basic label-container" style="" x="-105.1484375" y="-27" width="210.296875" height="54"/><g class="label" style="" transform="translate(-75.1484375, -12)"><rect/><foreignObject width="150.296875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Partner fulfilment API</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="my-svg-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="my-svg-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="my-svg-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1"/><stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1"/></linearGradient></svg></div>
+<h2 id="consequences">Consequences</h2>
 <ul>
 <li>Good: one team can own and run it, with low communication overhead.</li>
 <li>Good: modules can be split out later if a real boundary appears.</li>
 <li>Bad: module boundaries need discipline, because nothing enforces them at the network level.</li>
 </ul>
-<h2>Revisit when</h2>
-<p>A second team needs to own part of it, or one module needs very different scaling.</p>
+<h2 id="revisit-when">Revisit when</h2>
+<p>A second team needs to own part of it, or one module needs very different scaling. Either one is a real boundary, and that module becomes a candidate to split out.</p>
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="003-serverless-only-for-spiky-work.html"><span>Previous</span>ADR-003</a><a class="next" href="005-persist-before-queue-with-dead-letter.html"><span>Next</span>ADR-005</a></nav>
 </main>
 <footer class="site"><div class="bar">
