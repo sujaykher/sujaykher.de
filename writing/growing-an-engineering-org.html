@@ -55,7 +55,7 @@
   th { color:var(--muted); font-weight:600; }
   footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=9b551d59">
+<link rel="stylesheet" href="/assets/site.css?v=a77464ee">
 </head>
 <body>
 <header class="site"><div class="bar">
@@ -71,7 +71,7 @@
   <div class="numbers">
     <div><strong>~7 → 45</strong><span>people in the department</span></div>
     <div><strong>6 → 1</strong><span>months time-to-hire</span></div>
-    <div><strong>+40%</strong><span>team velocity after agile practices across all chapters</span></div>
+    <div><strong>−85%</strong><span>lead time: a typical feature from about six months to one two-week sprint</span></div>
     <div><strong>0</strong><span>senior engineers, architects or principals who left</span></div>
   </div>
   <p class="note">Anonymised: a B2B commerce platform, 2017 to 2024. I joined as a software engineer, became Senior Engineering Manager and then Head of Engineering. The 45 includes product owners and an agile coach.</p>
@@ -96,8 +96,15 @@
   <p>I planned and designed the restructure of product and technology into domain-aligned teams, and helped carry it out. Clear domains meant clear ownership, fewer handovers, and teams that could build, run and own their part of the platform.</p>
   <h3 style="font-size:1.02rem;margin:18px 0 6px">4. Made the bar for leaders explicit</h3>
   <p>I defined a transparent performance model with clear goals and guidelines for engineering managers and heads of engineering. It was adopted across the company. When I took over areas that were underperforming, most of them improved; where they didn't, I made the hard calls. (<a href="/writing/performance-and-growth.html">Performance and growing people</a>)</p>
-  <h3 style="font-size:1.02rem;margin:18px 0 6px">5. Brought agile practices into every chapter</h3>
-  <p>Shared practices across all engineering chapters raised team velocity by about 40%, and projects finished about 30% faster.</p>
+  <h3 id="lead-time" style="font-size:1.02rem;margin:18px 0 6px">5. Cut lead time by 85%</h3>
+  <p>Lead time, from an idea being ready to it running in production, was the number I watched most. A typical new feature took about six months. By the end, most features were done within one two-week sprint. We reported it as an 85% cut; feature by feature it was often more. No single fix did that; four things did, together.</p>
+  <ul>
+    <li><strong>Architecture that lets teams ship alone.</strong> We moved parts of the monolith into cloud-native services that each team could deploy on its own, such as the <a href="/architecture/product-distribution.html">product distribution pipeline</a>. Deployments went from months to under a week.</li>
+    <li><strong>Small stories.</strong> Refinement made sure every story was small enough to finish within one sprint. Big items were split before work started, not halfway through.</li>
+    <li><strong>Clear ownership.</strong> Product owners owned the backlog and its priorities. Teams owned delivery and what they ran in production.</li>
+    <li><strong>Agile as a mindset, not a ritual.</strong> Retrospectives turned what slowed a team down into its next improvement. The ceremonies only worked once people believed in the values behind them.</li>
+  </ul>
+  <p>The same practices, shared across all engineering chapters, also raised team velocity by about 40%, and projects finished about 30% faster.</p>
 
   <h2>The shape at the end</h2>
   <figure>
