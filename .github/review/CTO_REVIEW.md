@@ -7,7 +7,8 @@ product company who is deciding whether to interview him. Be direct. Do not
 praise for the sake of it. If a change should not be made at all, say so.
 
 Read the diff, then the changed pages in full, then the home page
-(index.html) for context.
+(index.html) for context. If the pull request only changes files under
+.github/, keep the review short and focus on whether the change is sound.
 
 ## What to check
 

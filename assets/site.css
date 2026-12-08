@@ -115,3 +115,7 @@ ul.principles.rows { grid-template-columns: 1fr; gap: 0; }
 ul.principles.rows li { display: grid; grid-template-columns: 240px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 ul.principles.rows strong { margin: 0; }
 @media (max-width: 760px) { ul.principles.rows li { grid-template-columns: 1fr; gap: 2px; } }
+/* How I work icons */
+ul.principles.rows li { grid-template-columns: 52px 220px 1fr; align-items: start; }
+ul.principles.rows li .pic { width: 40px; height: 40px; fill: none; stroke: var(--accent, #2f5d8a); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+@media (max-width: 760px) { ul.principles.rows li { grid-template-columns: 44px 1fr; } ul.principles.rows li span { grid-column: 2; } ul.principles.rows li .pic { width: 34px; height: 34px; grid-row: span 2; } }
