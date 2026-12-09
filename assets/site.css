@@ -85,6 +85,7 @@ footer.site a { color: var(--muted); }
 .hero .position { font-family: var(--serif); font-size: 1.35rem; line-height: 1.4; color: var(--text); margin: 0 0 16px; }
 p.all { margin: 10px 0 0; font-size: 0.92rem; }
 p.all a { text-decoration: none; }
+p.wrong { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
 
 /* home: hero buttons, principles, selected work, timeline */
 .eyebrow { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
