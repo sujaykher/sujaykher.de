@@ -5,10 +5,10 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture principles teams can use – Sujay Kher</title>
-<meta name="description" content="Nine architecture principles for scaling a SaaS platform, and nine proposed for modernising a legacy core. Each is mapped to patterns, outcomes and the price to pay.">
+<meta name="description" content="Nine architecture principles for scaling a SaaS platform, and nine adopted for modernising a legacy core, still early in implementation. Each is mapped to patterns, outcomes and the price to pay.">
 <link rel="canonical" href="https://sujaykher.de/architecture/architecture-principles.html">
 <meta property="og:title" content="Architecture principles teams can use – Sujay Kher">
-<meta property="og:description" content="Nine architecture principles for scaling a SaaS platform, and nine proposed for modernising a legacy core. Each is mapped to patterns, outcomes and the price to pay.">
+<meta property="og:description" content="Nine architecture principles for scaling a SaaS platform, and nine adopted for modernising a legacy core, still early in implementation. Each is mapped to patterns, outcomes and the price to pay.">
 <meta property="og:url" content="https://sujaykher.de/architecture/architecture-principles.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
@@ -202,8 +202,8 @@
 <p class="note"><strong>Patterns:</strong> Operational metrics, distributed tracing, log aggregation. <strong>The price:</strong> Instrumentation is work that never shows up as a feature.</p>
 
 <h2>Context B: modernising a legacy core</h2>
-<p>One large, critical system that many people depend on every day. Outages were not acceptable, and old and new had to run side by side for a long time. Here the weights were different: safe change, clean data and a full audit trail came before speed. With the architects and teams, we proposed nine principles for the target architecture and mapped them the same way.</p>
-<p>We did not start from a blank page. Two inputs shaped them: guiding principles for how we work, adapted from the agile architecture principles in SAFe (Dean Leffingwell, <em>SAFe 4.5 Reference Guide</em>), and the business's own priorities. The architecture principles are where the two meet. These stayed proposals, so they show the design thinking, not results. The approach is in <a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>.</p>
+<p>One large, critical system that many people depend on every day. Outages were not acceptable, and old and new had to run side by side for a long time. Here the weights were different: safe change, clean data and a full audit trail came before speed. With the architects and teams, we agreed nine principles for the target architecture and mapped them the same way.</p>
+<p>We did not start from a blank page. Two inputs shaped them: guiding principles for how we work, adapted from the agile architecture principles in SAFe (Dean Leffingwell, <em>SAFe 4.5 Reference Guide</em>), and the business's own priorities. The architecture principles are where the two meet. The principles were adopted as the target architecture, but implementation was still early when my part ended, so this shows the design thinking, not results. The approach is in <a href="/architecture/modernising-without-big-bang.html">modernising without a big bang</a>.</p>
 <figure>
 <div style="overflow-x:auto"><svg viewBox="0 0 760 584" role="img" aria-label="Map from modernisation principles to patterns to outcomes" style="min-width:680px">
 <g fill="none" stroke-width="2.2" opacity=".55">
@@ -285,9 +285,9 @@
 <rect x="580" y="488" width="4" height="20" fill="var(--accent)"/><text x="590" y="502" style="font-size:12px;font-weight:600">Low-risk migration</text>
 <rect x="580" y="539" width="4" height="20" fill="var(--accent)"/><text x="590" y="553" style="font-size:12px;font-weight:600">Quality</text>
 <text x="200" y="12" text-anchor="end" class="m">PRINCIPLE</text><text x="395.0" y="12" text-anchor="middle" class="m">PATTERN</text><text x="590" y="12" class="m">OUTCOME</text></svg></div>
-<figcaption>Context B (proposed): principles, the patterns that carry them, and what each is meant to buy.</figcaption>
+<figcaption>Context B (adopted, implementation in progress): principles, the patterns that carry them, and what each is meant to buy.</figcaption>
 </figure>
-<h3 style="margin-top:28px">The nine proposed principles</h3>
+<h3 style="margin-top:28px">The nine principles</h3>
 <h3>1. Microservices per domain</h3>
 <p>Service boundaries follow the business, so a team can change its domain without waiting for others.</p>
 <p class="note"><strong>Patterns:</strong> One service per business domain, owned by one team. <strong>The price:</strong> More to operate, and some code repeated across services.</p>
