@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One Hire I Compromised On – Sujay Kher</title>
+<meta name="description" content="The one time I hired despite doubts about skills: what it cost the team, how we ended it fairly, and the hiring rule it gave me.">
+<link rel="canonical" href="https://sujaykher.de/writing/one-hire-i-compromised-on.html">
+<meta property="og:title" content="The One Hire I Compromised On – Sujay Kher">
+<meta property="og:description" content="The one time I hired despite doubts about skills: what it cost the team, how we ended it fairly, and the hiring rule it gave me.">
+<meta property="og:url" content="https://sujaykher.de/writing/one-hire-i-compromised-on.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=a77464ee">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/perspectives/">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> Building teams</p>
+<h1>The one hire I compromised on</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">I hire for mindset first, because skills can be taught. This is the story of when I learned the limit of that rule.</p>
+
+  <h2>The situation</h2>
+  <p>We were moving to the cloud and needed our first SRE. Before Covid, good SREs were hard to find, and the role had been open for months, and the teams needed help.</p>
+  <p>Then a candidate came along who was keen and pleasant to talk to. But the signals were mixed: a few short stays in earlier jobs, and in the technical round he was clearly not at the senior level the role needed, and some core skills were missing.</p>
+
+  <h2>The decision</h2>
+  <p>Together with the recruiting team, we decided to take the risk. The reasoning sounded sensible: mindset matters more than skills, skills can be taught, and the probation period is there for exactly this. I agreed. That part of the decision is mine.</p>
+
+  <h2>What it cost</h2>
+  <p>It did not work out. The role covered Kubernetes, the platform and reliability for teams that were only just learning to run their own services. That was too much to learn on the job, at the same time as being the person others relied on.</p>
+  <p>The real cost was not the months of hiring. It was the time our senior engineers spent supporting him, time they did not spend on the platform. And it was not fair to him either. He knew he was not ready, and that wore on his confidence. A mindset can't grow when the role works against it.</p>
+
+  <h2>How we ended it</h2>
+  <p>We held regular reviews throughout probation, honest about where things stood. So when we ended it during probation, the decision was no surprise to him. He agreed with it, and we parted on good terms. If a hire does not work out, that is the least you owe the person: no surprises, and respect on the way out.</p>
+
+  <h2>What I changed</h2>
+  <ul>
+    <li><strong>A "maybe" is a no.</strong> We hire only when everyone is a clear yes, even when the role has been open for months. An open role costs less than the wrong hire.</li>
+    <li><strong>Mindset first, but not mindset only.</strong> Skills can be taught, but not every skill, not at every level, and not on the team's time when the role is the one the team leans on. For a role like that, core skills are a must-have too.</li>
+    <li><strong>Probation is not a safety net.</strong> Its cost is paid by the team. If you are counting on probation at the time of the offer, you already have your answer.</li>
+    <li><strong>Fix the search, not the bar.</strong> If good candidates aren't coming, look at the role, the offer and where you search before you lower the bar.</li>
+  </ul>
+  <p>It is still the only time I compromised on hiring. It is also why the rule on my <a href="/writing/how-i-hire.html">hiring page</a> is so strict.</p>
+<section class="more"><h2>More in Building teams</h2><ul><li><a href="/writing/growing-an-engineering-org.html">Growing an engineering organisation from 7 to 45</a></li><li><a href="/writing/how-i-hire.html">How I hire</a></li><li><a href="/writing/performance-and-growth.html">Performance and growing people</a></li><li><a href="/writing/skill-rubric.html">Setting up a skill rubric and career framework</a></li><li><a href="/writing/leading-across-countries.html">Leading teams across countries</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/writing/how-i-hire.html"><span>Previous</span>How I hire</a><a class="next" href="/writing/performance-and-growth.html"><span>Next</span>Performance and growing people</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
