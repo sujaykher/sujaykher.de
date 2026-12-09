@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Good Changes Fail – Sujay Kher</title>
+<meta name="description" content="Why most organisational changes fail, a change where I stopped pushing too early, and what I do differently now.">
+<link rel="canonical" href="https://sujaykher.de/writing/why-good-changes-fail.html">
+<meta property="og:title" content="Why Good Changes Fail – Sujay Kher">
+<meta property="og:description" content="Why most organisational changes fail, a change where I stopped pushing too early, and what I do differently now.">
+<meta property="og:url" content="https://sujaykher.de/writing/why-good-changes-fail.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=a77464ee">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/perspectives/">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> Leading through change</p>
+<h1>Why good changes fail, and where I stopped too early</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">Most changes I have seen fail were not bad ideas. They failed in how they were introduced. One of them failed partly because of me.</p>
+
+  <p>Over a few years at one company I went through four reorganisations: a monolith team next to a microservices team, then teams by business model, then teams by domain, then a different split again. Several of these were good ideas. Each new direction stopped the previous one before it could show results.</p>
+
+  <h2>Why changes fail</h2>
+  <h3>People are afraid of being blamed</h3>
+  <p>When a change goes wrong, someone gets the blame. If people believe it will be them, they protect themselves instead of trying the new way. Every change starts with a question nobody asks out loud: am I safe if this does not work?</p>
+  <h3>Hype and secret meetings turn into rumours</h3>
+  <p>A big announcement, then weeks of leadership workshops the teams are not told about. Meanwhile engineers talk over coffee and lunch: is my team in trouble, will they shut down my product? The longer people wait, the more stories they invent, and the change starts negative before it has started at all.</p>
+  <h3>Everything changes at once</h3>
+  <p>A big-bang reorganisation has the same risk as a big-bang rewrite: you only find out what is wrong when everything is already moved. When the mindset is not there yet and resistance is high, that is the worst moment to change everything at once.</p>
+  <h3>Leaders change direction before results show</h3>
+  <p>Leaders want a quick win, do not see it, get frustrated and change again. After two or three rounds, people stop investing in any new direction, because they expect it to be replaced.</p>
+  <h3>New tools, old habits</h3>
+  <p>A new structure, process or tool is the easy part. If people keep working the way they always have, nothing really changes. People who have been successful the old way for years see more risk in changing than in staying, and that is a fair view until someone shows them otherwise.</p>
+  <h3>The politics is underestimated</h3>
+  <p>Any change that reaches across teams becomes political, often sooner than leaders expect: roles, status and old loyalties all move. Few people say it out loud, but ignoring it does not make it go away. And the people with the deepest domain knowledge are often the ones least asked, while a confident presentation wins the room.</p>
+  <h3>The reason is wrong</h3>
+  <p>Sometimes a change is introduced because someone higher up expects it, not because it solves a problem the teams feel. When the origin is wrong, the change is set up to fail. A change has to make work better: faster delivery, more stability, more transparency, more value for the business.</p>
+
+  <h2>An example: OKRs</h2>
+  <p>The same company introduced OKRs. On paper it was the right move. In practice:</p>
+  <ul>
+    <li><strong>Too many objectives.</strong> Every department wanted to show how much it could do.</li>
+    <li><strong>Hidden dependencies.</strong> My team's top objective depended on another team, for whom it was not a priority. They had their own top objective, which depended on someone else.</li>
+    <li><strong>Too short a cycle.</strong> Monthly reviews left no time to achieve anything. Quarterly had the same problem, because nobody looked back at what had worked before setting the next round.</li>
+  </ul>
+
+  <h2>Where I stopped too early</h2>
+  <p>I saw early that the rollout was not working, and I said so to leadership. When that did not change anything, I stopped pushing and fixed it only in my own department: one or two objectives at most, chapter reviews, and teams that build, run and own their services, so their objectives depended less on others. It worked there.</p>
+  <p>But the company problem stayed. I had chosen the easy option: protect my own area and stay out of the politics. Today I would not stop after one conversation. I would bring the evidence from my own department, offer it as a pilot others could copy, and build allies before asking for a decision.</p>
+
+  <h2>What I do now</h2>
+  <ul>
+    <li><strong>Ask "why could this fail?" before starting.</strong> A short pre-mortem with the people affected finds most of the reasons above in an hour.</li>
+    <li><strong>Start with the problem, not the solution.</strong> If the teams do not feel the problem, they will not carry the change.</li>
+    <li><strong>Be open about what is agreed and what is not.</strong> I tell my teams what was decided and why, ask for their concerns, and come back with answers. Silence is filled with rumours.</li>
+    <li><strong>Change in small steps.</strong> One team or one area first, learn from what goes wrong, then scale. The same rule I use for <a href="/architecture/modernising-without-big-bang.html">modernising a system</a>.</li>
+    <li><strong>Keep the experts close.</strong> One-to-ones with the people who know the domain best, so they feel valued and shape the change instead of waiting for it to fail.</li>
+    <li><strong>Give people a chance to grow.</strong> For motivated people, a change is a chance to take on a bigger role. I look for them early.</li>
+    <li><strong>Agree what early progress looks like.</strong> Then nobody needs to see the big result in month one to believe it is working.</li>
+    <li><strong>Ask people who have done it before.</strong> When leadership feels something is wrong but cannot name it, or knows what is wrong but not how to fix it, talk to people who have solved the same problem, inside the company or outside it, ideally in a harder setting. An hour with them is cheaper than a year of trial and error.</li>
+  </ul>
+<section class="more"><h2>More in Leading through change</h2><ul><li><a href="/writing/first-90-days.html">My first 90 days as Head of Engineering or CTO</a></li><li><a href="/writing/leadership-challenges.html">Leadership challenges and how I approach them</a></li><li><a href="/writing/empowering-leaders.html">Empowering leaders</a></li><li><a href="/writing/project-passport.html">The project passport: turning a struggling team or project around</a></li><li><a href="/writing/engineering-culture.html">How I build engineering culture</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/writing/leading-across-countries.html"><span>Previous</span>Leading teams across countries</a><a class="next" href="/writing/first-90-days.html"><span>Next</span>My first 90 days as Head of Engineering or CTO</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
