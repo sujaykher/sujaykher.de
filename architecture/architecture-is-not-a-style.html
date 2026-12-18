@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Is Not a Style – Sujay Kher</title>
+<meta name="description" content="Why "microservices and Kafka" is not an architecture, the four things that are, and why they matter more when AI agents write the code.">
+<link rel="canonical" href="https://sujaykher.de/architecture/architecture-is-not-a-style.html">
+<meta property="og:title" content="Architecture Is Not a Style – Sujay Kher">
+<meta property="og:description" content="Why "microservices and Kafka" is not an architecture, the four things that are, and why they matter more when AI agents write the code.">
+<meta property="og:url" content="https://sujaykher.de/architecture/architecture-is-not-a-style.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=6ddbf3ed">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/" aria-current="page">Architecture</a><a href="/perspectives/">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/architecture/">Architecture</a> <span>›</span> Approach</p>
+<h1>Architecture is not a style</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">Ask a team what their architecture is, and most will say "microservices". That is one of four answers. As AI agents write more of our code, the other three matter more, not less.</p>
+
+  <h2>"We will do microservices and Kafka"</h2>
+  <p>More than once I have seen a modernisation start from the answer. The plan was microservices, possibly forty or more, with Kafka between them. When I asked why Kafka, or why forty, there was no clear reason beyond "it is the technology of tomorrow". The style had been chosen before anyone had written down what the system needed to be good at.</p>
+  <p>It is an easy mistake, and an expensive one. The style is the most visible part of an architecture, so it is tempting to treat it as the whole thing.</p>
+
+  <h2>Four dimensions, not one</h2>
+  <p>Neal Ford and Mark Richards describe architecture in four dimensions (<em>Fundamentals of Software Architecture</em>). I find it the clearest way to check whether a design is complete:</p>
+  <ol>
+    <li><strong>Characteristics.</strong> What the system must be good at beyond its features: scalability, reliability, maintainability and the other "-ilities". Every later decision should trace back to these.</li>
+    <li><strong>Components.</strong> The building blocks: what each part does, and how the parts talk to each other.</li>
+    <li><strong>Style.</strong> Monolith, modular monolith, event-driven, microservices. A consequence of the first two, not the starting point.</li>
+    <li><strong>Decisions.</strong> The rules that hold it together. They end up as contracts and boundaries that teams agree to keep.</li>
+  </ol>
+  <p>Start with the characteristics and the style often picks itself. On my own teams we have chosen a <a href="/architecture/modular-monolith.html">modular monolith on purpose</a>, and <a href="/architecture/product-distribution.html">event-driven services</a> elsewhere, because the characteristics were different.</p>
+
+  <h2>Why it matters more with AI</h2>
+  <p>AI agents are very good at behaviour: given a feature and a test, they make it work. They are getting better fast, and I would not bet against them. But behaviour is what you see today. Capabilities show up later, under load, during an incident, or when the next team has to change the code.</p>
+  <p>Think of a building. If you only check that each new floor is usable, you can keep adding floors, and each one passes inspection on the day it is finished. But nobody checked whether the foundation was made for that height. Software works the same way: every feature passes its tests, until the load, an incident or the next big change shows that the system underneath was never designed to carry it.</p>
+<figure>
+<div style="overflow-x:auto"><svg viewBox="0 0 720 336" role="img" aria-label="Two stacks of four features. On the left, with no agreed capabilities underneath, the stack leans and cracks. On the right, the same features stand straight on a foundation of scalability, reliability and maintainability." style="min-width:560px;max-width:100%;font-family:inherit"><text x="180" y="24" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Built for behaviour only</text><rect x="130" y="262" width="100" height="10" rx="2" style="fill:var(--muted)" opacity=".5"/><text x="180" y="292" text-anchor="middle" font-size="12" style="fill:var(--muted)">no agreed capabilities</text><rect x="120" y="224" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="1.6"/><text x="180.0" y="246" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 1</text><rect x="134" y="184" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="1.6"/><text x="194.0" y="206" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 2</text><rect x="152" y="144" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="1.6"/><text x="212.0" y="166" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 3</text><rect x="176" y="104" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--muted)" stroke-width="1.6"/><text x="236.0" y="126" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 4</text><text x="180" y="322" text-anchor="middle" font-size="12.5" fill="#c0504d">Each layer works. Together they tip over.</text><line x1="360" y1="40" x2="360" y2="300" style="stroke:var(--line)"/><text x="540" y="24" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--text)">Built on defined capabilities</text><rect x="400" y="262" width="280" height="22" rx="3" style="fill:var(--accent)" opacity=".9"/><text x="540" y="277" text-anchor="middle" font-size="11.5" style="fill:var(--bg)">Scalability · Reliability · Maintainability</text><rect x="480" y="224" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/><text x="540.0" y="246" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 1</text><rect x="480" y="184" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/><text x="540.0" y="206" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 2</text><rect x="480" y="144" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/><text x="540.0" y="166" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 3</text><rect x="480" y="104" width="120" height="34" rx="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/><text x="540.0" y="126" text-anchor="middle" font-size="13" style="fill:var(--text)">Feature 4</text><text x="540" y="322" text-anchor="middle" font-size="12.5" style="fill:var(--accent)">Every layer stands on what you agreed.</text></svg></div>
+<figcaption>Same features, different foundations. AI agents build the layers quickly; architecture decides what they stand on.</figcaption>
+</figure>
+  <p>So the job of architecture shifts. It is less about drawing the system and more about telling people and agents what "good" means, in a form they can check.</p>
+
+  <h2>Close the feedback loop</h2>
+  <p>Traditionally, architects deliver diagrams, <a href="/decisions/">decision records</a> and trade-off analyses. All useful, but they share one weakness: nothing tells you when the code drifts away from them. Diagrams describe components; they do not create them.</p>
+  <p>Architecture is iterative, and it has to be validated against the real system:</p>
+  <ul>
+    <li><strong>Turn characteristics into checks.</strong> If reliability matters, measure it. If a boundary matters, test it in the pipeline, so a change that breaks it fails the build.</li>
+    <li><strong>Give decisions to the agents.</strong> Decision records and principles are exactly the context an AI coding agent needs. An agent that knows "we never share a database between domains" will not quietly do it.</li>
+    <li><strong>Review against characteristics, not taste.</strong> "Is this the style I like?" is the wrong question. "Does this keep the system as reliable and changeable as we agreed?" is the right one.</li>
+  </ul>
+
+  <h2>When to care, and who owns it</h2>
+  <p>Not every system needs this. A prototype you will throw away does not. It matters when the system is complex, when the demands on its capabilities are high, and when the code will live for years.</p>
+  <p>In my teams, architects own the diagrams, the decision records and the trade-off analyses. As the engineering leader, I own the result. When something fails, it is mine. So the question I keep asking is not "which style?", but: did we define the characteristics, the components, the style and the decisions, and can we check that the system still meets them?</p>
+<section class="more"><h2>More in Approach</h2><ul><li><a href="/architecture/modernising-without-big-bang.html">Modernising without a big bang</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="/architecture/modular-monolith.html"><span>Previous</span>Choosing a modular monolith on purpose</a><a class="next" href="/architecture/modernising-without-big-bang.html"><span>Next</span>Modernising without a big bang</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
