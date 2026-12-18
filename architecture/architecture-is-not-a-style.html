@@ -69,7 +69,8 @@
   <p class="lede">Ask a team what their architecture is, and most will say "microservices". That is one of four answers. As AI agents write more of our code, the other three matter more, not less.</p>
 
   <h2>"We will do microservices and Kafka"</h2>
-  <p>More than once I have seen a modernisation start from the answer. The plan was microservices, possibly forty or more, with Kafka between them. When I asked why Kafka, or why forty, there was no clear reason beyond "it is the technology of tomorrow". The style had been chosen before anyone had written down what the system needed to be good at.</p>
+  <p>I have seen a modernisation start from the answer. The plan was microservices, forty or more, with Kafka between them. When I asked why Kafka, or why forty, there was no clear reason beyond "it is the technology of tomorrow". The style had been chosen before anyone had written down what the system needed to be good at.</p>
+  <p>Working back from what the system actually needed, we cut the plan to about twenty services, roughly half. Kafka stayed in, and it brought operational complexity that the requirements on their own would not have asked for. That is the cost of starting from the style.</p>
 
   <h2>Four dimensions, not one</h2>
   <p>Neal Ford and Mark Richards describe architecture in four dimensions (<em>Fundamentals of Software Architecture</em>). I find it the clearest way to check whether a design is complete:</p>
@@ -94,9 +95,9 @@
   <p>Traditionally, architects deliver diagrams, <a href="/decisions/">decision records</a> and trade-off analyses. All useful, but they share one weakness: nothing tells you when the code drifts away from them. Diagrams describe components; they do not create them.</p>
   <p>Architecture is iterative, and it has to be validated against the real system:</p>
   <ul>
-    <li><strong>Turn characteristics into checks.</strong> If reliability matters, measure it. If a boundary matters, test it in the pipeline, so a change that breaks it fails the build.</li>
+    <li><strong>Turn characteristics into checks.</strong> In my teams, load and performance tests run against the characteristics we agreed, not just against the features. Today I would go one step further and test boundaries in the pipeline too: dependency rules between modules and contract tests between services, so a change that breaks a boundary fails the build.</li>
     <li><strong>Give decisions to the agents.</strong> Decision records and principles are the context an AI coding agent needs. An agent that has read "we never share a database between domains" is less likely to do it quietly, and a pipeline check catches it when it does.</li>
-    <li><strong>Review against characteristics, not taste.</strong> "Is this the style I like?" is the wrong question. "Does this keep the system as reliable and changeable as we agreed?" is the right one.</li>
+    <li><strong>Keep architects close to the work.</strong> Our architects review every big feature, and join code reviews and testing with the team. The question in those reviews is not "is this the style I like?" but "does this keep the system as reliable and changeable as we agreed?"</li>
   </ul>
 
   <h2>When to care, and who owns it</h2>
