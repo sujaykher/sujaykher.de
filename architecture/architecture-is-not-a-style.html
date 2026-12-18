@@ -95,7 +95,7 @@
   <p>Traditionally, architects deliver diagrams, <a href="/decisions/">decision records</a> and trade-off analyses. All useful, but they share one weakness: nothing tells you when the code drifts away from them. Diagrams describe components; they do not create them.</p>
   <p>Architecture is iterative, and it has to be validated against the real system:</p>
   <ul>
-    <li><strong>Turn characteristics into checks.</strong> In my teams, load and performance tests run against the characteristics we agreed, not just against the features. Today I would go one step further and test boundaries in the pipeline too: dependency rules between modules and contract tests between services, so a change that breaks a boundary fails the build.</li>
+    <li><strong>Turn characteristics into checks.</strong> In my teams, load and performance tests run against the characteristics we agreed, not just against the features. Contract tests between services are part of the design and part of the test suite, so a change that breaks an agreed interface fails the build. Today I would go one step further and check the boundaries inside a service too, with dependency rules between its modules.</li>
     <li><strong>Give decisions to the agents.</strong> Decision records and principles are the context an AI coding agent needs. An agent that has read "we never share a database between domains" is less likely to do it quietly, and a pipeline check catches it when it does.</li>
     <li><strong>Keep architects close to the work.</strong> Our architects review every big feature, and join code reviews and testing with the team. The question in those reviews is not "is this the style I like?" but "does this keep the system as reliable and changeable as we agreed?"</li>
   </ul>
