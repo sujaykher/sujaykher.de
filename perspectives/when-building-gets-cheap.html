@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Building Gets Cheap, Product Judgement Gets Expensive – Sujay Kher</title>
+<meta name="description" content="AI makes building cheap, so deciding what to build matters more. How to spot an efficient but weak product manager, what a strong one does, and what engineering leaders can do.">
+<link rel="canonical" href="https://sujaykher.de/perspectives/when-building-gets-cheap.html">
+<meta property="og:title" content="When Building Gets Cheap, Product Judgement Gets Expensive – Sujay Kher">
+<meta property="og:description" content="AI makes building cheap, so deciding what to build matters more. How to spot an efficient but weak product manager, what a strong one does, and what engineering leaders can do.">
+<meta property="og:url" content="https://sujaykher.de/perspectives/when-building-gets-cheap.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=6ddbf3ed">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/">Architecture</a><a href="/perspectives/" aria-current="page">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/perspectives/">Perspectives</a> <span>›</span> AI and engineering</p>
+<h1>When building gets cheap, product judgement gets expensive</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">AI agents make building fast and cheap. That moves the bottleneck to deciding what is worth building. A weak product manager now ships the wrong things faster. This is how I see it from the engineering side.</p>
+
+  <h2>The bottleneck has moved</h2>
+  <p>Marty Cagan put it plainly in 2026: more poor product is being shipped than ever, and the hard part is no longer building but deciding what to build (<a href="https://moderncto.io/marty-cagan-2026/">Modern CTO podcast</a>). He also borrows Jeff Patton's split between <em>building to learn</em> and <em>building to earn</em>. AI makes the first one almost free. It does nothing for the judgement about which ideas deserve the second.</p>
+  <p>It is the same shift I described for <a href="/architecture/architecture-is-not-a-style.html">architecture</a>. Agents are very good at behaviour. Whether the behaviour is worth having is still a human decision.</p>
+
+  <h2>The efficient weak product manager</h2>
+  <p>A weak product manager is easy to spot when nothing gets done. The harder case is the one who looks busy and organised. I call them the efficient weak PM: really a project coordinator, not a product leader. They do what the job description says, so it can take months to notice.</p>
+  <p>The signals I have learned to watch for:</p>
+  <ul>
+    <li><strong>Features, not problems.</strong> The backlog is well kept, but nobody can say which customer problem each item solves.</li>
+    <li><strong>The last stakeholder wins.</strong> Priorities move with whoever spoke last. Nobody tells a stakeholder when their idea points in the wrong direction.</li>
+    <li><strong>Telling, not discovering.</strong> Engineers get told what to build instead of working out the best solution together.</li>
+    <li><strong>Output as the score.</strong> "We shipped a hundred features this year." To exaggerate a little: another team ships six and creates more value, because each one solved a real need.</li>
+    <li><strong>Status, not context.</strong> Updates are about dates. Vision, how decisions are made and why come up rarely.</li>
+    <li><strong>Decisions travel upwards.</strong> Every trade-off is escalated to the engineering leader, and delays are blamed on the team or a dependent team. "What should we build next?" is a question they ask engineering instead of answering it.</li>
+    <li><strong>The roadmap leadership wants to see.</strong> The plan reflects what senior people want to hear, not what customers need.</li>
+  </ul>
+  <p>The cost is high. A team of strong engineers with the right mindset can still fail to deliver what the business needs if the product direction is weak. That is why I get involved in hiring product managers, even though they do not report to me.</p>
+  <p>With AI, this gets worse, not better. A feature-focused PM with agents can turn a hundred low-value features into two hundred.</p>
+
+  <h2>What a strong product manager does</h2>
+  <p>The strong ones ask the same questions every time:</p>
+  <ul>
+    <li>What problem are we solving, and for whom does it matter?</li>
+    <li>What evidence do we have?</li>
+    <li>What is the best solution, and can it create measurable business value?</li>
+    <li>How will we know we succeeded?</li>
+  </ul>
+  <p>They stay close to customers. When customers leave, they find out why instead of leaving it as a loose end. In B2B they look at the whole process: how a customer onboards, where they struggle, what would make their day easier. They work with engineers and the other teams on possible solutions, and they test their assumptions before the team commits to building. In short: smart, creative and persistent.</p>
+
+  <h2>What this means with AI</h2>
+  <ul>
+    <li><strong>Use AI to learn, not just to ship.</strong> Prototypes are now cheap enough to test an assumption with customers before it reaches the backlog. That is the best use of the speed.</li>
+    <li><strong>Measure outcomes, not output.</strong> When features are cheap, counting them means even less. Ask what changed for the customer and the business.</li>
+    <li><strong>Keep product and engineering deciding together.</strong> An agent can write the code. It cannot sit in the room where a stakeholder needs to hear "this is the wrong direction".</li>
+  </ul>
+
+  <h2>What I do as an engineering leader</h2>
+  <p>I am not a product manager, and this is not advice on their craft. But engineering leaders shape the conditions product managers work in. I give product owners clear ownership of the backlog and its priorities, so the decisions sit with them and not with me. I ask teams to cut work so a story fits one sprint, which makes learning fast. And in PM interviews I listen for the questions above. If a candidate talks mostly about delivery dates and stakeholder management, and little about customers and evidence, that is a signal.</p>
+  <p>When building gets cheap, the scarce skill is judgement. That is true for architecture, and it is true for product.</p>
+<section class="more"><h2>More in AI and engineering</h2><ul><li><a href="/perspectives/ai-agents-product-gap.html">When a team has no product manager: what AI agents can and can't do</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/perspectives/ai-agents-product-gap.html"><span>Next</span>When a team has no product manager: what AI agents can and can't do</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
