@@ -153,3 +153,5 @@ header.site nav { margin-left: auto; }
 @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 2px; } .skills dd { margin-bottom: 10px; } }
 [id] { scroll-margin-top: 80px; }
 ul.principles.rows li:last-child { border-bottom: 0; }
+ul.list.two li:nth-last-child(-n+2) { border-bottom: 0; }
+@media (max-width: 640px) { ul.list.two li:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
