@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Project That Taught Me How to Start Projects – Sujay Kher</title>
+<meta name="description" content="A project we kept alive for a year because so much had gone in. What it taught me, and the six things I now agree before a new initiative starts.">
+<link rel="canonical" href="https://sujaykher.de/writing/how-i-start-projects.html">
+<meta property="og:title" content="The Project That Taught Me How to Start Projects – Sujay Kher">
+<meta property="og:description" content="A project we kept alive for a year because so much had gone in. What it taught me, and the six things I now agree before a new initiative starts.">
+<meta property="og:url" content="https://sujaykher.de/writing/how-i-start-projects.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=6ddbf3ed">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/" aria-current="page">Writing</a><a href="/architecture/">Architecture</a><a href="/perspectives/">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/writing/">Writing</a> <span>›</span> What I got wrong</p>
+<h1>The project that taught me how to start projects</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">One of the first projects I took over failed. It did not fail suddenly. It ran for about a year after the point where I thought we should stop. Everything I now do in the first weeks of a new initiative comes from that year.</p>
+
+  <h2>The project</h2>
+  <p>In my first leadership role I took over a team working on a new product idea: a tool that would spot products likely to fail on sales channels, among millions of them, and suggest how to fix them. It was a good idea on paper. It had started without a roadmap, and the target was ambitious.</p>
+  <p>Three things were missing from day one. Nobody had written down what problem we were solving for whom, or what success would look like. The data the tool needed sat in systems our team did not control, so we built workarounds to reach it. And there was no agreed point at which anyone would ask: is this still worth it?</p>
+
+  <h2>Where I would have stopped</h2>
+  <p>After my first quarter with the team, I proposed closing it. The evidence was not there: the accuracy was far from the target, the data problem had no real fix in sight, and the team felt it was not in control of its own work.</p>
+  <p>We continued, mainly because so much had already gone into it. In the end the team made it a stable product, which says a lot about the people. But it never became the product it was meant to be, and it was closed about a year later. Looking back, it should have been run as a six-month trial with a clear decision at the end.</p>
+  <p>My part in it: I argued to stop, but I had nothing agreed up front to point to. It was my opinion against the money already spent, and in that contest the money usually wins. That is the gap I now close before a project starts.</p>
+
+  <h2>How I start projects now</h2>
+  <p>Much of this is inspired by Marty Cagan's books <em>Inspired</em> and <em>Empowered</em>. I write the answers down in a short <a href="/writing/project-passport.html">project passport</a>, so they live in one place and not in people's heads.</p>
+  <p>And one question comes before all of them. Before we ask how quickly we can deliver something, I ask whether we should be building it at all.</p>
+
+  <figure>
+    <svg viewBox="0 0 720 200" role="img" aria-label="Timeline: week 1 shared understanding; weeks 1 to 4 test the riskiest assumptions; first weeks deliver something real; month 3 and month 6 checkpoints decide continue, change direction or stop.">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <line x1="20" y1="100" x2="524" y2="100" class="a"/>
+      <rect class="s" x="20" y="20" width="150" height="56" rx="8"/>
+      <text x="32" y="43">Week 1</text><text class="m" x="32" y="63">Shared understanding</text>
+      <rect class="s" x="185" y="20" width="160" height="56" rx="8"/>
+      <text x="197" y="43">Weeks 1–4</text><text class="m" x="197" y="63">Test riskiest assumptions</text>
+      <rect class="s" x="360" y="20" width="150" height="56" rx="8"/>
+      <text x="372" y="43">First weeks</text><text class="m" x="372" y="63">Something real</text>
+      <rect class="b" x="20" y="124" width="490" height="50" rx="8"/>
+      <text class="m" x="32" y="154">Throughout: one source of truth, stakeholders close</text>
+      <rect class="b" x="530" y="20" width="170" height="154" rx="8"/>
+      <text x="544" y="43">Months 3 and 6</text>
+      <text class="m" x="544" y="68">Checkpoint with evidence</text>
+      <text x="544" y="100">→ Continue</text>
+      <text x="544" y="126">→ Change direction</text>
+      <text x="544" y="152">→ Stop</text>
+    </svg>
+    <figcaption>The order I follow. The checkpoints are agreed before the work starts, not when it is already in trouble.</figcaption>
+  </figure>
+
+  <h3>1. Agree the problem before the solution</h3>
+  <p>In the first week I bring together the people who will own the initiative. Before anyone talks about solutions, we answer a few questions together. What problem are we solving? Has anyone here dealt with it before? Why does it matter to the business or to customers? What does success look like? What is out of scope, and what are the risks?</p>
+  <p>In my 1:1s I also ask people to tell me the product vision and the outcome they expect, in their own words. Early on, the answers will differ. That is normal. The point is to find the differences in week one, not in month six.</p>
+
+  <h3>2. Test the riskiest assumptions before committing</h3>
+  <p>With design, product and engineering, we look for what could really make the initiative fail. Cagan names four risks: value (will customers want it?), usability (can they use it?), feasibility (can we build it, with the data and systems we have?) and viability (does it work for the business?). On the project above, feasibility was the one nobody checked: we discovered the data problem after we had committed.</p>
+  <p>I don't want to spend a quarter building something only to hear "we can't get to that data" or "I never asked for this". By then it is too late, and too expensive to admit.</p>
+
+  <h3>3. Deliver something real in the first weeks</h3>
+  <p>New projects often take long to show anything, because the team wants the first version to be polished. I ask for something meaningful in the first few weeks instead. Progress is not more tickets. It is something that creates value or removes uncertainty: a prototype, a proof of concept, a workflow tested with real users.</p>
+
+  <h3>4. One source of truth</h3>
+  <p>Backlog, priorities, decisions and roadmap live in one place, and everyone knows where. If I ask three people on the team where the backlog or the decision records are, they should all point to the same thing. I have seen the other version: a whiteboard, a spreadsheet and a wiki page, each a little different.</p>
+
+  <h3>5. Keep stakeholders close, but don't let them design the solution</h3>
+  <p>At the start, stakeholders are still finding their rhythm with the team, so I keep them close: a regular demo or review from the first or second sprint, even when there is little to show. Then it is a conversation about what we learned, which assumptions we are testing and which decisions are coming. That is their chance to challenge our thinking, and it is usually where the misalignment shows up.</p>
+  <p>Close does not mean in charge. We take their suggestions seriously, but the product team owns the problem and discovers the best solution. It does not just carry stakeholder wishes to the engineers. That is the difference I describe in <a href="/perspectives/when-building-gets-cheap.html">when building gets cheap</a>.</p>
+
+  <h3>6. Agree when to continue, change direction or stop, before starting</h3>
+  <p>This is the biggest lesson. Before the work starts, we agree the checkpoints, usually at three and six months, and the evidence each one needs:</p>
+  <ul>
+    <li>We are solving a problem that matters.</li>
+    <li>We are making progress towards customer and business needs.</li>
+    <li>The most important technical assumptions are validated.</li>
+    <li>There is a realistic path to delivering value.</li>
+    <li>There is a reason to keep investing.</li>
+  </ul>
+  <p>If the evidence is there, we continue. If part of it is missing, we may need to change direction. If it is not there at all, we stop. Because we agreed this at the start, stopping is a decision we planned for, not a defeat someone has to argue for.</p>
+
+  <h2>What I count as failure now</h2>
+  <p>Stopping an initiative is not a failure if we learned something important and avoided a bigger loss. The failure is carrying on only because of the money, time and people already invested. I learned that the expensive way, and I would rather nobody on my teams has to learn it the same way.</p>
+<section class="more"><h2>More in What I got wrong</h2><ul><li><a href="/writing/one-hire-i-compromised-on.html">The one hire I compromised on</a></li><li><a href="/writing/why-good-changes-fail.html">Why good changes fail, and where I stopped too early</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/writing/you-build-it-you-run-it.html"><span>Next</span>You build it, you run it: where I moved too fast</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
