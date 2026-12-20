@@ -5,10 +5,10 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agents and Product Gaps – Sujay Kher</title>
-<meta name="description" content="What AI agents can and cannot take over when a team is short of product managers, and how I would set it up today.">
+<meta name="description" content="A real, anonymised case: AI agents drafting and checking stories when a team has no product manager, from pilot to daily use, with people approving every story.">
 <link rel="canonical" href="https://sujaykher.de/perspectives/ai-agents-product-gap.html">
 <meta property="og:title" content="AI Agents and Product Gaps – Sujay Kher">
-<meta property="og:description" content="What AI agents can and cannot take over when a team is short of product managers, and how I would set it up today.">
+<meta property="og:description" content="A real, anonymised case: AI agents drafting and checking stories when a team has no product manager, from pilot to daily use, with people approving every story.">
 <meta property="og:url" content="https://sujaykher.de/perspectives/ai-agents-product-gap.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
@@ -64,14 +64,16 @@
 </div></header>
 <main>
 <p class="crumbs"><a href="/perspectives/">Perspectives</a> <span>›</span> AI and engineering</p>
-<h1>When a team has no product manager: what AI agents can and can't do</h1>
+<h1>When a team has no product manager: how we used AI agents to fill the gap</h1>
 <p class="pub">Published November 2026</p>
-  <p class="lede">A perspective, not a past project: how I would use today's AI agents to cover a product management gap, and where a human still has to own the decisions.</p>
-  <p class="note">Written in November 2026. Tools change fast; the split between what a human owns and what an agent can do changes much more slowly.</p>
+  <p class="lede">A real case, anonymised: AI agents drafting and checking stories in a large modernisation programme, from pilot to daily use. What worked, what went wrong, and where people still own the decisions.</p>
+  <p class="note">First written in November 2026 as an idea; updated in December 2026 with how we actually did it.</p>
 
   <h2>Why this matters</h2>
   <p>I have seen what a weak or missing product manager does to a good engineering team. At one company I took over a team whose product had stalled: the product manager couldn't turn the vision into clear goals, and expectations with leadership had drifted apart. The engineers were fine. We brought in an experienced product manager, put an architect next to the team, and delivered in small steps with regular reviews. The product shipped and trust came back.</p>
-  <p>Good product managers are hard to hire, and many teams run without one for months. The question I now ask: which parts of the job can AI agents carry until the right person is in place, and which parts must never be handed to them?</p>
+  <p>Good product managers are hard to hire, and many teams run without one for months. In a large modernisation programme, that was the situation: no dedicated product managers. The solution and enterprise architects acted as product owners, because they knew the old system best. But they never had enough time. Stories took long to arrive and were often unclear, and teams waited.</p>
+  <p>So the question became: which parts of the job can AI agents carry, and which parts must stay with people?</p>
+  <p>I was part of the team that introduced this, together with the architects and the engineering teams. It was a shared effort, and the ideas came from many people. What follows is how we approached it and what I learned.</p>
 
   <h2>Split the job before you automate it</h2>
   <p>Product management is not one task. It is a bundle, and the parts behave very differently.</p>
@@ -110,24 +112,38 @@
     <li><strong>Accept work on their own.</strong> Every story that reaches the team is approved by a named person.</li>
   </ul>
 
-  <h2>How I would set it up</h2>
+  <h2>How we set it up</h2>
   <ol>
-    <li><strong>Name the human owner first.</strong> Usually the engineering manager or a senior engineer with product sense, with a fixed amount of time for it. Without an owner, agents only produce more text.</li>
-    <li><strong>Connect agents to where the work already lives</strong> (issue tracker, wiki, support tool), through standard connectors such as MCP, so nobody copies text between tools.</li>
-    <li><strong>Separate roles:</strong> one agent drafts, another checks against the definition of ready. Use a strong model for the checking and reasoning, and a cheaper one for drafting and summaries.</li>
-    <li><strong>Protect the data.</strong> Decide up front what may leave the company. Where requirements contain sensitive data, use EU-hosted or self-hosted models.</li>
-    <li><strong>Start with one team and measure.</strong> Track the time from idea to "ready", how many stories bounce back in refinement, and whether engineers trust the stories. Expand only if those improve.</li>
-    <li><strong>Build a small test set early.</strong> A few dozen real requests with good answers, run against every change to prompts or models. Models give different answers to the same question; a test set turns that from a feeling into something you can track.</li>
-    <li><strong>Plan the change, not just the tool.</strong> Do not assume everyone already uses AI every day. Hands-on sessions and time for doubts belong in the plan from day one.</li>
-    <li><strong>Treat it as a bridge.</strong> The goal is to keep the team moving until the right product manager is hired, and then make that person faster, not to replace them.</li>
+    <li><strong>The architects stayed the owners.</strong> The agents worked for them, not instead of them.</li>
+    <li><strong>Self-hosted.</strong> Open WebUI in front of OpenAI-compatible model APIs.</li>
+    <li><strong>Connected to where the work lives.</strong> The backlog tool and the wiki, so nobody copied text between tools.</li>
+    <li><strong>Two roles.</strong> One agent drafts stories from notes and existing documents; another checks them against the definition of ready.</li>
+    <li><strong>Pilots first.</strong> The architects used it on real work, checked every output and told us what was wrong. We improved the process after each round.</li>
+    <li><strong>People approve.</strong> Every story still went through refinement: the team and the architect checked it, including the acceptance criteria, before anyone built it. Problems went back to the person responsible for the AI tool, who ran regular sessions with the teams on how to use it.</li>
   </ol>
+
+  <h2>What went wrong once it was live</h2>
+  <ul>
+    <li><strong>Expectations were too high at first.</strong> People were impressed, then frustrated by small things, like the user interface.</li>
+    <li><strong>The same question gave different answers.</strong> For people new to AI this felt unreliable. The refinement step mattered more than we expected: it is where trust was built.</li>
+    <li><strong>Most people did not use AI in their daily work yet,</strong> and some were simply wary of the change. Hands-on sessions helped more than documentation. (Why changes fail in general is <a href="/writing/why-good-changes-fail.html">here</a>.)</li>
+  </ul>
+
+  <h2>The result, and what I don't know</h2>
+  <p>The teams used it a lot, and stories reached "ready" faster, because the architects reviewed drafts instead of writing everything from scratch. My part ended about a month after it went into daily use, so I can't tell you how it is used today.</p>
+
+  <h2>What I would do differently</h2>
+  <ul>
+    <li><strong>Measure from day one.</strong> Time to "ready" and how often stories bounce back in refinement, before and after. Without a baseline, "faster" is a feeling, not a fact.</li>
+    <li><strong>Build a small test set early.</strong> A few dozen real requests with good answers, run against every change to prompts or models. That turns "it gives different answers" into something you can track.</li>
+    <li><strong>Plan the change, not just the tool.</strong> Time for training and for people's doubts belongs in the plan from the start.</li>
+  </ul>
 
   <h2>The trade-offs</h2>
   <table>
     <tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr>
     <tr><td>Agents draft, humans approve</td><td>Speed without losing accountability</td><td>The owner must actually review, every time</td></tr>
     <tr><td>Separate drafting and checking agents</td><td>Fewer weak stories reach the team</td><td>More setup and tuning</td></tr>
-    <tr><td>Self-hosted or EU-hosted models</td><td>Control over sensitive data</td><td>More to operate, sometimes weaker models</td></tr>
     <tr><td>Start small, measure</td><td>Evidence before scale</td><td>Slower rollout</td></tr>
   </table>
 
@@ -135,7 +151,7 @@
   <ul>
     <li><strong>Can AI replace a product manager?</strong> No. It can take over much of the writing and checking, which frees a good product manager to spend time with customers and stakeholders.</li>
     <li><strong>Won't the stories all sound generic?</strong> They will if nobody owns them. The checking agent and the human review are there to catch exactly that.</li>
-    <li><strong>How do you know it works?</strong> Lead time to "ready", refinement bounce rate, and the team's own view of story quality, measured before and after.</li>
+    <li><strong>How do you know it works?</strong> Lead time to "ready", refinement bounce rate, and the team's own view of story quality, measured before and after. We had the third; next time I want the first two from day one.</li>
   </ul>
 <section class="more"><h2>More in AI and engineering</h2><ul><li><a href="/perspectives/ai-in-production.html">How I know an AI system is ready for production</a></li></ul></section>
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="/perspectives/when-building-gets-cheap.html"><span>Previous</span>When building gets cheap, product judgement gets expensive</a><span></span></nav>

@@ -103,7 +103,9 @@
 
   <h2>First: does this need AI at all?</h2>
   <p>Before any of the steps below, I ask whether the task needs a model in the first place. If plain code or a simple rule can do it faster, cheaper and more reliably, that is what we use. Nobody needs a language model to work out that 1 plus 2 is 3. The same goes for calculations, lookups, format checks and fixed business rules: code gives the same answer every time, costs almost nothing to run, and is easy to test.</p>
-  <p>I use AI where the input is messy and the rules are hard to write down: free text, documents in many formats, judgement calls a person would otherwise make. And even inside an AI system, the parts that can be plain code should be. The rest of this piece is about making that unpredictable part safe.</p>
+  <p>I use AI where the input is messy and the rules are hard to write down: free text, documents in many formats, judgement calls a person would otherwise make. And even inside an AI system, the parts that can be plain code should be.</p>
+
+  <p>For a real rollout I was part of, with what went wrong, see <a href="/perspectives/ai-agents-product-gap.html">when a team has no product manager</a>.</p>
 
   <h2>1. Ready means it passes the answers we wrote down first</h2>
   <p>Before anyone tunes a prompt, I want a set of <strong>golden data records</strong>. These are real inputs, anonymised where needed, and for each one the result we expect. The expected results are added by hand, by people who know the domain. That is the ground truth. It is slow, unglamorous work, and it is the most valuable thing the team will build.</p>
@@ -184,7 +186,7 @@
 
   <h2>What I look for</h2>
   <p>When a team tells me an AI feature is ready, I don't ask for the demo. I ask to see the golden records, the last eval run, the checks on the critical fields, the rollback plan and the name of the owner. If those exist, the demo is usually good too.</p>
-<section class="more"><h2>More in AI and engineering</h2><ul><li><a href="/perspectives/ai-agents-product-gap.html">When a team has no product manager: what AI agents can and can't do</a></li></ul></section>
+<section class="more"><h2>More in AI and engineering</h2><ul><li><a href="/perspectives/ai-agents-product-gap.html">When a team has no product manager: how we used AI agents to fill the gap</a></li></ul></section>
 <nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/perspectives/when-building-gets-cheap.html"><span>Next</span>When building gets cheap, product judgement gets expensive</a></nav>
 </main>
 <footer class="site"><div class="bar">
