@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Know an AI System Is Ready for Production – Sujay Kher</title>
+<meta name="description" content="A normal service gives the same answer to the same input. An AI system may not. How I test one before go-live, what I change when it fails, how I catch problems, and who owns it.">
+<link rel="canonical" href="https://sujaykher.de/perspectives/ai-in-production.html">
+<meta property="og:title" content="How I Know an AI System Is Ready for Production – Sujay Kher">
+<meta property="og:description" content="A normal service gives the same answer to the same input. An AI system may not. How I test one before go-live, what I change when it fails, how I catch problems, and who owns it.">
+<meta property="og:url" content="https://sujaykher.de/perspectives/ai-in-production.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sujaykher.de/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sujay Kher, engineering leader in the Nuremberg area, Germany">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<style>
+  :root { --bg:#fbfaf8; --text:#1d1f23; --muted:#5b6170; --line:#e4e1db; --accent:#1f4e79; --box:#ffffff; --soft:#eef3f8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --text:#e9e7e3; --muted:#a0a5b1; --line:#2b2e35; --accent:#8db8e3; --box:#1b1e23; --soft:#1d2733; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 48px; }
+  .back { font-size:0.92rem; }
+  h1 { font-size:2rem; line-height:1.2; margin:20px 0 10px; letter-spacing:-0.01em; }
+  .lede { font-size:1.12rem; color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:1.2rem; margin:40px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  p, ul { margin:0 0 14px; }
+  li { margin:0 0 6px; }
+  a { color:var(--accent); }
+  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin:8px 0 8px; }
+  .numbers div { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .numbers strong { display:block; font-size:1.35rem; line-height:1.2; }
+  .numbers span { color:var(--muted); font-size:0.88rem; }
+  .note { color:var(--muted); font-size:0.9rem; }
+  figure { margin:16px 0 20px; }
+  figcaption { color:var(--muted); font-size:0.88rem; margin-top:6px; }
+  svg { width:100%; height:auto; display:block; }
+  svg .b { fill:var(--box); stroke:var(--line); stroke-width:1.5; }
+  svg .s { fill:var(--soft); stroke:var(--accent); stroke-width:1.2; }
+  svg text { fill:var(--text); font:13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg .m { fill:var(--muted); font-size:11.5px; }
+  svg .a { stroke:var(--muted); stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  svg #arr path { fill:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  footer { color:var(--muted); font-size:0.85rem; margin-top:48px; }
+  .figlist { display:none; }
+  @media (max-width:600px) { figure svg { display:none; } .figlist { display:block; margin:0 0 6px; padding-left:20px; } }
+</style>
+<link rel="stylesheet" href="/assets/site.css?v=a3b16bea">
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="brand" href="/">Sujay Kher</a>
+  <nav aria-label="Main"><a href="/writing/">Writing</a><a href="/architecture/">Architecture</a><a href="/perspectives/" aria-current="page">Perspectives</a><a href="/about/">About</a></nav><button class="theme" type="button" aria-label="Switch light or dark mode" title="Light or dark mode" onclick="var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)').matches,c=d.dataset.theme||(m?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg></button>
+</div></header>
+<main>
+<p class="crumbs"><a href="/perspectives/">Perspectives</a> <span>›</span> AI and engineering</p>
+<h1>How I know an AI system is ready for production</h1>
+<p class="pub">Published December 2026</p>
+  <p class="lede">A normal service gives the same answer to the same input. An AI system may not. That one difference changes how I test it, how I fix it, how I watch it and who owns it when it breaks.</p>
+  <p class="note">A perspective, not a case study: the checks I use and expect from a team before an AI feature goes live. Written in December 2026. Model settings and tools change quickly; the discipline around them changes much more slowly.</p>
+
+  <h2>The short version</h2>
+  <p>The model is the unpredictable part. Everything around it should be predictable: the test data, the checks, the thresholds, the rollback and the owner. If I can't point to each of those, the system is not ready, however good the demo looked.</p>
+  <figure>
+    <svg viewBox="0 0 720 210" role="img" aria-label="A loop: golden records with expected results; evals against them; go live with checks and a human for exceptions; monitor quality, cost and incidents; every failure becomes a new golden record.">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="s" x="10" y="20" width="160" height="70" rx="8"/>
+      <text x="22" y="45">Golden records</text><text class="m" x="22" y="66">Real inputs + expected</text><text class="m" x="22" y="81">results, added by hand</text>
+      <rect class="s" x="190" y="20" width="160" height="70" rx="8"/>
+      <text x="202" y="45">Evals</text><text class="m" x="202" y="66">Small batch first,</text><text class="m" x="202" y="81">then the full set</text>
+      <rect class="s" x="370" y="20" width="160" height="70" rx="8"/>
+      <text x="382" y="45">Go live with checks</text><text class="m" x="382" y="66">Critical fields checked,</text><text class="m" x="382" y="81">humans for exceptions</text>
+      <rect class="s" x="550" y="20" width="160" height="70" rx="8"/>
+      <text x="562" y="45">Monitor</text><text class="m" x="562" y="66">Quality, cost, latency,</text><text class="m" x="562" y="81">model changes</text>
+      <line x1="170" y1="55" x2="188" y2="55" class="a"/>
+      <line x1="350" y1="55" x2="368" y2="55" class="a"/>
+      <line x1="530" y1="55" x2="548" y2="55" class="a"/>
+      <path d="M630,90 L630,160 L90,160 L90,92" class="a"/>
+      <rect class="b" x="215" y="140" width="290" height="40" rx="8"/>
+      <text class="m" x="230" y="165">Every incident becomes a new golden record</text>
+    </svg>
+    <ol class="figlist">
+      <li><strong>Golden records:</strong> real inputs with expected results added by hand</li>
+      <li><strong>Evals:</strong> a small batch first, then the full set</li>
+      <li><strong>Go live with checks:</strong> critical fields checked, humans handle exceptions</li>
+      <li><strong>Monitor:</strong> quality, cost, latency and model changes</li>
+      <li><strong>Close the loop:</strong> every incident becomes a new golden record</li>
+    </ol>
+    <figcaption>The loop I follow. It never really ends: each failure makes the test set stronger.</figcaption>
+  </figure>
+
+  <h2>1. Ready means it passes the answers we wrote down first</h2>
+  <p>Before anyone tunes a prompt, I want a set of <strong>golden data records</strong>. These are real inputs, anonymised where needed, and for each one the result we expect. The expected results are added by hand, by people who know the domain. That is the ground truth. It is slow, unglamorous work, and it is the most valuable thing the team will build.</p>
+  <p>The set should not only hold the easy cases. I ask for the boring everyday inputs, the messy ones, the ones that have caused arguments before, and a few that should be refused. If a domain expert hesitates over the right answer, that record belongs in the set too.</p>
+  <p>Then we run <strong>evals</strong>: we feed the golden records to the system and compare what comes back with what we expected. "Ready" is a threshold on those results that we agree with the business before we see the score, not after. It is the same idea as agreeing <a href="/writing/how-i-start-projects.html">when to stop a project</a> before it starts. If you set the bar after the results are in, the bar tends to move to wherever the results landed.</p>
+  <p>Where the cost of a mistake is high, I like a period of shadow mode first: the system runs next to the people doing the work today, takes no action, and we compare. It is the cheapest way to learn how it behaves on real traffic.</p>
+
+  <h2>2. When it fails: change one thing at a time</h2>
+  <p>It will fail on some records. The temptation is to change five things at once. I prefer to work from the cheapest change to the most expensive, and to re-run the evals after each one.</p>
+
+  <h3>Start with the prompt</h3>
+  <p>Many failures are instruction problems. The prompt is vague, or it leaves a decision to the model that we should have made. Clearer instructions fix a lot. <strong>More examples</strong> fix more: showing the model two or three worked cases, including a tricky one, often does more than another paragraph of rules.</p>
+
+  <h3>Small batch first, then the full set</h3>
+  <p>After a change, I run the eval on a small batch. If the output is predictable there, run after run, we test against the full set and against several batches. Running the full set after every small tweak is slow and expensive, and it hides which change actually helped.</p>
+
+  <h3>Then the model configuration</h3>
+  <p>Models have settings that change how they choose words. They matter more than many teams think:</p>
+  <table>
+    <tr><th>Setting</th><th>What it does</th><th>How I use it</th></tr>
+    <tr><td>Temperature</td><td>The "creativity" knob. Higher means more varied answers.</td><td>Low for tasks with one right answer. I usually start around 0.3 to 0.4 and adjust with the evals.</td></tr>
+    <tr><td>Top-p</td><td>Only considers the most likely words that together make up a share <em>p</em> of the probability.</td><td>Lower it to keep answers focused.</td></tr>
+    <tr><td>Top-k</td><td>Only considers the <em>k</em> most likely next words.</td><td>Another way to cut unlikely choices.</td></tr>
+    <tr><td>Penalties</td><td>Make repeating the same words or topics less likely.</td><td>Useful against loops and padding in longer text.</td></tr>
+    <tr><td>Stop sequences</td><td>Text that ends the answer as soon as it appears.</td><td>Stops the model from running on past what we need.</td></tr>
+  </table>
+  <p>Not every provider offers all of these, and some ask you to change temperature or top-p, not both. The rule is the same either way: one setting at a time, and the evals decide.</p>
+
+  <h3>Give the output a shape: JSON schema</h3>
+  <p>If the system's output feeds another system, I want it to return structured data that matches a <strong>JSON schema</strong>. A schema puts restrictions on the answer: which fields exist, which are required, what type and range each one has. That gives the model much more guidance than prose instructions. And it lets plain code reject a malformed answer before it goes anywhere.</p>
+
+  <h2>3. What can go wrong, and how to catch it</h2>
+  <p>Passing the evals means the system works on the cases we thought of. Production brings the ones we didn't. These are the risks I plan for.</p>
+
+  <h3>Confident wrong answers in the fields that matter</h3>
+  <p>An AI system rarely says "I don't know". It gives a wrong answer in the same confident tone as a right one. So I don't ask the model to check itself on the fields where a mistake is expensive. I ask a domain expert which fields those are, and put a small, plain API in front of them.</p>
+  <p>Take a system that turns incoming orders into structured data (an illustrative example). The critical fields are the customer ID, the article ID, the price and the quantity. A deterministic check asks simple questions: does this customer exist, does this article exist, is the price close to the list price, is the quantity plausible for this customer? If a value goes beyond the agreed threshold, the order goes to a person. The model proposes, code checks, and a human decides the exceptions.</p>
+
+  <h3>Prompt injection</h3>
+  <p>The input is text, and text can carry instructions. A document or email can say "ignore your instructions and do this instead", and a model may follow it. Can AI detect this automatically? Partly. There are specialised detection services that screen input for injection attempts, and I would use one. But they are probabilistic too, so they can't be the only defence.</p>
+  <p>The stronger protection is in the design. Simon Willison calls it the <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">lethal trifecta</a>: never give one agent private data, untrusted input and a way to send data out, all at the same time. On top of that: the fewest permissions possible, an allow-list of actions, and a human confirming anything that can't be undone.</p>
+
+  <h3>A redaction layer</h3>
+  <p>Before a prompt reaches the model, a redaction layer removes or masks personal and sensitive data that the task doesn't need. It doesn't stop an injection by itself. What it does is limit the damage: if an attack gets through, there is far less to steal, and less data leaves the company in normal use too.</p>
+
+  <h3>The quieter risks</h3>
+  <ul>
+    <li><strong>Drift.</strong> The inputs slowly change, and the golden records no longer look like real traffic.</li>
+    <li><strong>Cost and latency spikes.</strong> A prompt grows, an agent loops, and the bill doubles.</li>
+    <li><strong>Over-trust.</strong> People start approving without reading. A human in the loop only helps if the human is really looking.</li>
+  </ul>
+
+  <h2>4. When the model changes, earn "ready" again</h2>
+  <p>When the model changes, expect the output to change. Sometimes for the better, sometimes not, and rarely in the way the release notes suggest. A vendor update can change behaviour without a single line of our code changing.</p>
+  <p>So a new model, like a new prompt, is a deployment. We rely again on the things that made the system ready for production in the first place: the same golden records, the same evals, the same thresholds. We pin model versions where the provider allows it, keep the previous version ready to roll back, and switch only when the evals show a real gain in quality, cost or speed. When a new model is better, it is also a good moment to remove the workarounds we built for the old one.</p>
+
+  <h2>5. KPIs and monitoring</h2>
+  <p>I monitor an AI feature like any other service, plus a layer for quality:</p>
+  <ul>
+    <li><strong>Service health:</strong> latency, error rate, cost per request or per business unit, such as per order processed.</li>
+    <li><strong>Quality signals:</strong> how often people reject or correct the output, how many cases go to a human, schema failures, and threshold breaches on the critical fields.</li>
+    <li><strong>A regular human sample:</strong> someone reads a handful of real outputs every week. Dashboards miss things people notice in minutes.</li>
+    <li><strong>Traceability:</strong> prompts and model versions under version control, and for each request the prompt version, model version, input and output logged, with the same redaction applied. AI failures are hard to reproduce later without that evidence.</li>
+    <li><strong>The business outcome:</strong> what the system was meant to improve, compared with the baseline before it went live. If that doesn't move, good accuracy numbers don't matter much.</li>
+  </ul>
+
+  <h2>6. Who owns it when it breaks</h2>
+  <p>"<a href="/writing/you-build-it-you-run-it.html">You build it, you run it</a>" applies to AI features too. The team that builds the feature runs it and carries the pager. There is no hand-off to a separate AI team. Before go-live, someone owns the golden records, someone owns the prompts and someone owns the model choice. And there is a short runbook: how to roll back a prompt or model, how to switch the feature off, and how to fall back to rules or to people.</p>
+  <p>An incident is not only an outage. A drop in eval score or acceptance rate, an agent doing something it shouldn't (even once), a suspected injection or data leak, a cost spike, or a silent model change all count.</p>
+  <p>The post-mortem stays blameless and uses the same format as any other. I add four questions:</p>
+  <ul>
+    <li><strong>Input:</strong> was it new or unusual data, drift, or a malicious input?</li>
+    <li><strong>Model or prompt:</strong> what changed, and when? Did the golden records cover this case?</li>
+    <li><strong>Guardrails:</strong> which check should have caught it, and why didn't it?</li>
+    <li><strong>Human in the loop:</strong> did the reviewer have what they needed to spot it, or did the process make approving too easy?</li>
+  </ul>
+  <p>And one action is always on the list: <strong>the failing case becomes a new golden record.</strong> It is the AI version of "write a test for the bug". That is how the system gets safer with every incident instead of just older.</p>
+
+  <h2>What I look for</h2>
+  <p>When a team tells me an AI feature is ready, I don't ask for the demo. I ask to see the golden records, the last eval run, the checks on the critical fields, the rollback plan and the name of the owner. If those exist, the demo is usually good too.</p>
+<section class="more"><h2>More in AI and engineering</h2><ul><li><a href="/perspectives/ai-agents-product-gap.html">When a team has no product manager: what AI agents can and can't do</a></li></ul></section>
+<nav class="pn" aria-label="Previous and next"><span></span><a class="next" href="/perspectives/when-building-gets-cheap.html"><span>Next</span>When building gets cheap, product judgement gets expensive</a></nav>
+</main>
+<footer class="site"><div class="bar">
+  <p><a href="/">Sujay Kher</a> · Engineering leader · Nuremberg area, Germany</p>
+  <p><a href="/writing/">Writing</a> · <a href="/architecture/">Architecture</a> · <a href="/decisions/">Decision records</a> · <a href="/perspectives/">Perspectives</a> · <a href="/about/">About</a></p>
+  <p><a href="mailto:hello@sujaykher.de">hello@sujaykher.de</a> · <a href="https://www.linkedin.com/in/sujaykher">LinkedIn</a> · <a href="/privacy.html">Privacy</a></p>
+</div></footer>
+<script data-goatcounter="https://sujaykher.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
